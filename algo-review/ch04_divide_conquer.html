@@ -1135,6 +1135,207 @@ sub { bottom: -0.22em; }
 .tp-anim-dash { stroke-dasharray: 7 5; animation: tpDash 1.3s linear infinite; }
 
 /* === V4_UPGRADE_CSS_END === */
+
+/* === MOTION_V7_CSS_START === */
+.algo-flow ol > li {
+  transition: background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+.algo-flow ol > li.m-flow-step {
+  background: var(--primary-soft) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+/* Physical Multi-Stage Card Arena */
+.m-stage-grid {
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1.82fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.m-stage-grid *, .m-track-box, .m-track-box * { box-sizing: border-box; }
+.m-sh-stack { width: 100%; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; }
+.m-sh-lower { width: 100%; }
+.m-sh-lower svg { width: 100%; height: auto; display: block; }
+.m-hist-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.m-hist-chip {
+  font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+}
+.m-hist-chip.done { color: var(--text-2); border-color: var(--green-bd); background: var(--green-soft); }
+.m-hist-chip.cur { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+.m-note-bar {
+  margin-top: 6px; padding: 6px 10px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--primary-bd);
+  font-size: 12.5px; font-weight: 700; color: var(--text);
+}
+@media (max-width: 980px) { .m-stage-grid { grid-template-columns: 1fr; } }
+.m-dual-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.m-track-box {
+  background: var(--alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px 9px;
+  position: relative;
+}
+.m-track-box.t-rose { border-top: 3px solid var(--rose); }
+.m-track-box.t-green { border-top: 3px solid var(--green); }
+.m-track-box.t-blue { border-top: 3px solid var(--primary); }
+.m-track-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-bottom: 2px;
+}
+.m-track-title { font-size: 13px; font-weight: 800; }
+.m-track-note { font-size: 11.8px; font-weight: 600; color: var(--muted); }
+.m-track-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-top: 2px; font-size: 11.8px;
+}
+.m-stab-pill { padding: 2px 9px; border-radius: 6px; font-weight: 700; font-size: 11.5px; }
+.m-stab-pill.ok { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-bd); }
+.m-stab-pill.bad { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-bd); }
+.m-stab-pill.info { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-bd); }
+
+.m-arena {
+  position: relative; width: 100%; height: 170px;
+  user-select: none; overflow: visible;
+}
+.m-arena.m-compact { height: 152px; }
+.m-arena.m-tall { height: 184px; }
+.m-range-box {
+  position: absolute; height: 52px; border-radius: 10px;
+  background: rgba(37, 99, 235, 0.06);
+  border: 1.5px solid rgba(37, 99, 235, 0.25);
+  transition: left calc(0.28s / var(--m-spd, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+              width calc(0.28s / var(--m-spd, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease;
+  pointer-events: none; z-index: 1; opacity: 0;
+}
+.m-range-box.visible { opacity: 1; }
+.m-shift-box {
+  position: absolute; height: 50px; border-radius: 10px;
+  background: rgba(5, 150, 105, 0.10);
+  border: 2px dashed var(--green);
+  transition: left calc(0.24s / var(--m-spd, 1)) ease, width calc(0.24s / var(--m-spd, 1)) ease, opacity 0.18s ease;
+  pointer-events: none; z-index: 2; opacity: 0;
+}
+.m-shift-box.visible { opacity: 1; }
+.m-shift-badge {
+  position: absolute; bottom: -36px; left: 50%; transform: translateX(-50%);
+  background: var(--green); color: #ffffff;
+  font-size: 10.2px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+  white-space: nowrap; box-shadow: 0 2px 5px rgba(5, 150, 105, 0.25);
+}
+.m-slot {
+  position: absolute; border-radius: 9px;
+  border: 1.5px dashed var(--border-strong);
+  background: var(--surface); opacity: 0.72;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  z-index: 2;
+}
+.m-slot.is-hole {
+  border: 2px dashed var(--rose);
+  background: var(--rose-soft); opacity: 1;
+  animation: mPulseHole 1.05s infinite ease-in-out;
+}
+@keyframes mPulseHole {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.26); }
+  50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+}
+.m-slot-hole-txt {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; color: var(--rose); opacity: 0; transition: opacity 0.16s;
+}
+.m-slot.is-hole .m-slot-hole-txt { opacity: 1; }
+.m-slot-idx {
+  position: absolute; bottom: -18px; left: 0; right: 0; text-align: center;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+}
+[data-theme="dark"] .m-slot-idx { color: var(--text-2); }
+.m-card {
+  position: absolute; top: 0; left: 0;
+  border-radius: 9px; border: 1.8px solid var(--border-strong);
+  background: var(--surface); color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 15.5px;
+  font-family: ui-monospace, Consolas, monospace;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.08);
+  will-change: transform; z-index: 10;
+  transition: transform calc(0.28s / var(--m-spd, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease, box-shadow 0.2s ease,
+              border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.m-card.instant { transition: none !important; }
+.m-card.grp-amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+.m-card.grp-rose  { background: var(--rose-soft);  border-color: var(--rose);  color: var(--rose); }
+.m-card.grp-blue  { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.m-card.grp-green { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.m-card.grp-purple{ background: var(--purple-soft); border-color: var(--purple); color: var(--purple); }
+.m-card.is-pivot  { background: var(--primary-soft) !important; border-color: var(--primary) !important; color: var(--primary) !important; box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.18); }
+.m-card.is-lifted { z-index: 32; box-shadow: 0 12px 26px rgba(37, 99, 235, 0.26); }
+.m-card.is-comparing { z-index: 20; box-shadow: 0 0 0 3.5px rgba(217, 119, 6, 0.42); }
+.m-card.is-shifting { z-index: 16; box-shadow: 0 0 0 2.5px rgba(5, 150, 105, 0.36); }
+.m-card.is-dim { opacity: 0.36; }
+.m-card.is-settled::after {
+  content: "✓"; position: absolute; top: -7px; right: -6px;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: var(--green); color: #ffffff;
+  font-size: 10px; font-weight: 800; font-family: sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+.m-ptr {
+  position: absolute; top: 0; left: 0;
+  display: flex; flex-direction: column; align-items: center;
+  font-size: 11px; font-weight: 800; z-index: 26; pointer-events: none; white-space: nowrap;
+  transition: transform calc(0.26s / var(--m-spd, 1)) cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+.m-ptr.instant { transition: none !important; }
+.m-ptr-pill {
+  padding: 1.5px 6px; border-radius: 5px; line-height: 1.25; color: #ffffff;
+  background: var(--primary); box-shadow: 0 2px 5px rgba(15, 23, 42, 0.15);
+}
+.m-ptr.p-j .m-ptr-pill { background: var(--purple); }
+.m-ptr.p-ij .m-ptr-pill { background: linear-gradient(90deg, var(--primary), var(--purple)); }
+.m-ptr.p-k .m-ptr-pill { background: var(--rose); }
+.m-ptr.p-g .m-ptr-pill { background: var(--green); }
+.m-ptr-arr { font-size: 9.5px; line-height: 1; margin-top: 1px; color: var(--primary); }
+.m-ptr.p-j .m-ptr-arr { color: var(--purple); }
+.m-ptr.p-k .m-ptr-arr { color: var(--rose); }
+.m-ptr.p-g .m-ptr-arr { color: var(--green); }
+
+.m-motion-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 22; overflow: visible;
+}
+.m-arc-path {
+  fill: none; stroke-width: 2.3; stroke-linecap: round;
+  stroke-dasharray: 7 4;
+  animation: mDashFlow calc(0.68s / var(--m-spd, 1)) linear infinite;
+}
+/* Preserve each SVG element's own stroke-dasharray (e.g. dash-dot 7,3,2,3 on DFS back edges) */
+.m-dash-flow {
+  animation: mDashFlow calc(0.76s / var(--m-spd, 1)) linear infinite;
+}
+@keyframes mDashFlow { to { stroke-dashoffset: -24; } }
+
+.m-side-panel {
+  background: var(--alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+}
+.m-side-panel svg { width: 100%; height: auto; display: block; }
+.m-submode-bar {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;
+}
+/* === MOTION_V7_CSS_END === */
+
 </style>
 </head>
 <body>
@@ -1430,9 +1631,9 @@ CountAdj(A, l, r):                   <span class="cm">// 例：[a,e,f,g,b,i] →
 
       <div class="viz-stage">
         <div class="viz-ctrl">
-          <div class="viz-headline" id="qsHeadline">步骤 (a)：选末位 10 作主元，双方案同步启动</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="m-submode-bar" style="margin-bottom:0"><button class="btn btn-primary" id="qsModeLomuto" style="padding:4px 10px;font-size:12.5px">标准快排完整流程 (15步)</button><button class="btn" id="qsModeCompare" style="padding:4px 10px;font-size:12.5px">划分稳定性双轨对照 (7步)</button></div><div class="viz-headline" id="qsHeadline">步骤 1 · QuickSort(1, 7) 启动：选末位主元 x = A[7] = 10</div></div>
           <div class="viz-btns">
-            <span class="step-badge" id="qsCounter">1 / 7</span>
+            <span class="step-badge" id="qsCounter">1 / 15</span>
             <button class="btn" id="qsPrev" title="上一步 (↑)">◀ 上一步</button>
             <button class="btn btn-primary" id="qsNext" title="下一步 (↓)">下一步 ▶</button>
             <button class="btn" id="qsPlay" title="自动播放 / 暂停 (Space)">▶ 自动播放</button>
@@ -2198,6 +2399,687 @@ ClosestPairDivide(X, Y_S):
     updatePlayBtn();
     return ctrl;
   }
+/* === MOTION_V7_JS_START === */
+(function() {
+  window.__mCtx = { animate: false, prevIdx: 0, curIdx: 0, len: 1, speed: 1, paneEl: null };
+
+  function calcSpeedScale(speedSel) {
+    let raw = NaN;
+    if (speedSel) raw = parseFloat(speedSel.value);
+    if ((!raw || isNaN(raw)) && typeof globalSpeedMs === "number") raw = globalSpeedMs;
+    if (!raw || isNaN(raw)) return 1;
+    if (raw > 20) return Math.max(0.45, Math.min(2.4, 1400 / raw));
+    return Math.max(0.45, Math.min(2.4, raw));
+  }
+
+  // Explicit true-phase highlighting ONLY when a renderer specifies an accurate algorithmic phase
+  window.__mSetFlowPhase = function(paneId, phaseIdx) {
+    const pane = typeof paneId === "string" ? document.getElementById(paneId) : paneId;
+    if (!pane) return;
+    const items = pane.querySelectorAll(".algo-flow ol > li");
+    items.forEach((li, i) => li.classList.toggle("m-flow-step", i === phaseIdx));
+  };
+
+  if (typeof bindPlayerControls === "function" && !bindPlayerControls.__mWrapped) {
+    const _origBPC = bindPlayerControls;
+    bindPlayerControls = function(cfg) {
+      const origSetIdx = cfg.setIdx;
+      const origRender = cfg.render;
+      let pendingAnim = false;
+      let pendingPrev = 0;
+      const wrappedCfg = Object.assign({}, cfg, {
+        setIdx: function(nextVal) {
+          const prevVal = cfg.getIdx ? cfg.getIdx() : 0;
+          pendingPrev = prevVal;
+          pendingAnim = (nextVal === prevVal + 1);
+          return origSetIdx.apply(this, arguments);
+        },
+        render: function() {
+          const cur = cfg.getIdx ? cfg.getIdx() : 0;
+          const len = cfg.getLen ? cfg.getLen() : 1;
+          const spd = calcSpeedScale(cfg.speedSel);
+          window.__mCtx = {
+            animate: pendingAnim,
+            prevIdx: pendingPrev,
+            curIdx: cur,
+            len: len,
+            speed: spd,
+            paneEl: cfg.paneEl || null
+          };
+          pendingAnim = false;
+          try {
+            return origRender.apply(this, arguments);
+          } finally {
+            window.__mCtx.animate = false;
+          }
+        }
+      });
+      return _origBPC(wrappedCfg);
+    };
+    bindPlayerControls.__mWrapped = true;
+  }
+
+  // ---- Physical Multi-Stage Card Choreography Stage ----
+  function PhysicalTrackStage(arenaEl, items, opts) {
+    this.arena = arenaEl;
+    this.items = items || [];
+    this.opts = opts || {};
+    this.timers = [];
+    this.token = 0;
+    this.uid = "pt_" + Math.random().toString(36).slice(2, 7);
+    this.lastStep = null;
+
+    arenaEl.innerHTML =
+      '<div class="m-range-box"></div>'
+      + '<div class="m-shift-box"><div class="m-shift-badge">整体右移 → +1</div></div>'
+      + '<svg class="m-motion-svg"></svg>'
+      + '<div class="m-slots"></div>'
+      + '<div class="m-cards"></div>'
+      + '<div class="m-ptrs"></div>';
+    this.rangeBox = arenaEl.querySelector(".m-range-box");
+    this.shiftBox = arenaEl.querySelector(".m-shift-box");
+    this.svg = arenaEl.querySelector(".m-motion-svg");
+    this.slotsLayer = arenaEl.querySelector(".m-slots");
+    this.cardsLayer = arenaEl.querySelector(".m-cards");
+    this.ptrsLayer = arenaEl.querySelector(".m-ptrs");
+
+    this.slotEls = [];
+    this.cardEls = {};
+    this.ptrEls = {};
+    const startIdx = this.opts.startIdx !== undefined ? this.opts.startIdx : 1;
+    for (let i = 0; i < this.items.length; i++) {
+      const sl = document.createElement("div");
+      sl.className = "m-slot";
+      sl.innerHTML = '<div class="m-slot-hole-txt">空位</div><div class="m-slot-idx">[' + (i + startIdx) + ']</div>';
+      this.slotsLayer.appendChild(sl);
+      this.slotEls.push(sl);
+    }
+    this.items.forEach(it => {
+      const c = document.createElement("div");
+      c.className = "m-card " + (it.group || "");
+      c.textContent = it.label;
+      this.cardsLayer.appendChild(c);
+      this.cardEls[it.id] = c;
+    });
+    if (window.ResizeObserver) {
+      const self = this;
+      this._lastW = arenaEl.clientWidth || 0;
+      this.ro = new ResizeObserver(() => {
+        const cw = self.arena.clientWidth;
+        if (self.lastStep && cw > 60 && Math.abs(cw - self._lastW) > 2) {
+          self._lastW = cw;
+          self.render(self.lastStep, null, false, 1);
+        }
+      });
+      this.ro.observe(arenaEl);
+    }
+  }
+  PhysicalTrackStage.prototype.destroy = function() {
+    this.clearTimers();
+    if (this.ro) { try { this.ro.disconnect(); } catch (e) {} this.ro = null; }
+  };
+  PhysicalTrackStage.prototype.clearTimers = function() {
+    this.token++;
+    this.timers.forEach(t => clearTimeout(t));
+    this.timers = [];
+  };
+  PhysicalTrackStage.prototype.geom = function() {
+    const w = this.arena.clientWidth || 580;
+    const n = this.items.length || 1;
+    const gap = n >= 8 ? 8 : 11;
+    const maxW = n >= 8 ? 54 : 66;
+    const sidePad = this.opts.leftMargin || 44;
+    const cardW = Math.max(36, Math.min(maxW, Math.floor((w - sidePad * 2 - (n - 1) * gap) / n)));
+    const cardH = this.opts.cardH || 42;
+    const totalW = n * cardW + (n - 1) * gap;
+    const startX = Math.max(sidePad, Math.floor((w - totalW) / 2));
+    const baseY = this.opts.baseY || 88;
+    const ptrY = baseY - 31;
+    return { w, n, cardW, cardH, gap, startX, baseY, ptrY };
+  };
+  PhysicalTrackStage.prototype.slotX = function(slot, g) {
+    return g.startX + slot * (g.cardW + g.gap);
+  };
+  PhysicalTrackStage.prototype.layout = function(g) {
+    this.slotEls.forEach((sl, idx) => {
+      sl.style.left = this.slotX(idx, g) + "px";
+      sl.style.top = g.baseY + "px";
+      sl.style.width = g.cardW + "px";
+      sl.style.height = g.cardH + "px";
+    });
+    Object.values(this.cardEls).forEach(el => {
+      el.style.width = g.cardW + "px";
+      el.style.height = g.cardH + "px";
+      el.style.fontSize = (g.cardW <= 48 ? 14 : 16) + "px";
+    });
+  };
+  PhysicalTrackStage.prototype.placeCard = function(id, x, y, instant) {
+    const el = this.cardEls[id];
+    if (!el) return;
+    if (instant) el.classList.add("instant");
+    else el.classList.remove("instant");
+    el.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+    if (instant) { el.getBoundingClientRect(); el.classList.remove("instant"); }
+  };
+  PhysicalTrackStage.prototype.drawArcs = function(arcs, g, opts) {
+    opts = opts || {};
+    if (!arcs || !arcs.length) { this.svg.innerHTML = ""; return; }
+    let defs = "<defs>", paths = "";
+    arcs.forEach((a, i) => {
+      const hideLine = !!(opts.settled && a.transient);
+      const col = a.color || "#2563eb";
+      const mid = this.uid + "_a" + i;
+      const x1 = this.slotX(a.from, g) + g.cardW / 2;
+      const x2 = this.slotX(a.to, g) + g.cardW / 2;
+      const mx = (x1 + x2) / 2;
+      // Place arc strictly in the clear corridor ABOVE pointers (y = 22..ptrY-7), NEVER touching pointer pills or ▼ triangles!
+      const yBase = a.below ? (g.baseY + g.cardH + 22) : Math.max(30, g.ptrY - 7);
+      const cy = a.below ? (yBase + 20) : Math.max(21, yBase - Math.min(24, 14 + Math.abs(a.to - a.from) * 2.5));
+      if (!hideLine) {
+        defs += '<marker id="' + mid + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="' + col + '"/></marker>';
+        const mkStart = a.bidirectional ? (' marker-start="url(#' + mid + ')"') : "";
+        paths += '<path class="m-arc-path" d="M ' + x1 + " " + yBase + " Q " + mx + " " + cy + " " + x2 + " " + yBase + '" stroke="' + col + '"' + mkStart + ' marker-end="url(#' + mid + ')"/>';
+      }
+      if (a.label) {
+        const ly = a.below ? (yBase + 22) : 10;
+        const bw = Math.min(g.w - 16, a.label.length * 9 + 18);
+        const bx = Math.max(6, Math.min(g.w - bw - 6, mx - bw / 2));
+        paths += '<rect x="' + bx + '" y="' + (ly - 9) + '" width="' + bw + '" height="18" rx="5" fill="' + col + '" fill-opacity="0.94"/>';
+        paths += '<text x="' + (bx + bw / 2) + '" y="' + (ly + 3.5) + '" text-anchor="middle" fill="#ffffff" font-size="10.8" font-weight="700">' + a.label + '</text>';
+      }
+    });
+    defs += "</defs>";
+    this.svg.innerHTML = defs + paths;
+  };
+  PhysicalTrackStage.prototype.updatePtrs = function(ptrs, g, instant) {
+    const used = new Set();
+    const ptrY = g.ptrY;
+    (ptrs || []).forEach(p => {
+      used.add(p.key);
+      let el = this.ptrEls[p.key];
+      if (!el) {
+        el = document.createElement("div");
+        el.className = "m-ptr " + (p.cls || "");
+        el.innerHTML = '<div class="m-ptr-pill"></div><div class="m-ptr-arr">▼</div>';
+        this.ptrsLayer.appendChild(el);
+        this.ptrEls[p.key] = el;
+      }
+      el.className = "m-ptr " + (p.cls || "") + (instant ? " instant" : "");
+      el.querySelector(".m-ptr-pill").textContent = p.label;
+      const cx = p.slot < 0 ? Math.max(18, g.startX - 24) : (this.slotX(p.slot, g) + g.cardW / 2 + (p.dx || 0));
+      el.style.transform = "translate3d(" + cx + "px," + ptrY + "px,0) translateX(-50%)";
+      el.style.opacity = "1";
+      if (instant) { el.getBoundingClientRect(); el.classList.remove("instant"); }
+    });
+    Object.keys(this.ptrEls).forEach(k => { if (!used.has(k)) this.ptrEls[k].style.opacity = "0"; });
+  };
+  PhysicalTrackStage.prototype.render = function(step, prevStep, animate, spd) {
+    this.clearTimers();
+    this.lastStep = step;
+    const speed = spd || 1;
+    this.arena.style.setProperty("--m-spd", String(speed));
+    const token = this.token;
+    const g = this.geom();
+    this.layout(g);
+
+    if (step.range) {
+      const [p, r] = step.range;
+      this.rangeBox.style.left = (this.slotX(p, g) - 6) + "px";
+      this.rangeBox.style.top = (g.baseY - 5) + "px";
+      this.rangeBox.style.height = (g.cardH + 10) + "px";
+      this.rangeBox.style.width = ((r - p + 1) * g.cardW + (r - p) * g.gap + 12) + "px";
+      this.rangeBox.classList.add("visible");
+    } else {
+      this.rangeBox.classList.remove("visible");
+    }
+    this.shiftBox.classList.remove("visible");
+    this.slotEls.forEach((sl, idx) => sl.classList.toggle("is-hole", step.hole === idx));
+
+    const order = step.order || [];
+    const posMap = {};
+    order.forEach((id, sl) => { posMap[id] = sl; });
+    const prevPosMap = {};
+    if (prevStep && prevStep.order) prevStep.order.forEach((id, sl) => { prevPosMap[id] = sl; });
+
+    const settledSet = new Set(step.settled || []);
+    const cmpSet = new Set(step.comparing || []);
+    const dimSet = new Set(step.dimmed || []);
+    this.items.forEach(it => {
+      const el = this.cardEls[it.id];
+      const slot = posMap[it.id];
+      const grp = (step.groups && step.groups[slot]) !== undefined ? step.groups[slot] : (it.group || "");
+      el.className = "m-card" + (grp ? " " + grp : "")
+        + (step.pivotId === it.id ? " is-pivot" : "")
+        + (settledSet.has(it.id) ? " is-settled" : "")
+        + (cmpSet.has(it.id) ? " is-comparing" : "")
+        + (dimSet.has(it.id) ? " is-dim" : "");
+    });
+
+    const anim = step.anim || null;
+    const allArcs = step.arcs || (anim && anim.arcs) || null;
+    const startPtrs = (animate && anim && anim.startPtrs) ? anim.startPtrs : step.ptrs;
+    this.updatePtrs(startPtrs, g, !animate);
+
+    if (!animate || !prevStep || !anim) {
+      this.drawArcs(allArcs, g, { settled: true });
+      order.forEach((id, sl) => this.placeCard(id, this.slotX(sl, g), g.baseY, !animate));
+      if (anim && anim.type === "shiftInsert" && anim.shiftRange) {
+        const [s1, s2] = anim.shiftRange;
+        this.shiftBox.style.left = (this.slotX(s1 + 1, g) - 5) + "px";
+        this.shiftBox.style.top = (g.baseY - 4) + "px";
+        this.shiftBox.style.height = (g.cardH + 8) + "px";
+        this.shiftBox.style.width = ((s2 - s1 + 1) * g.cardW + (s2 - s1) * g.gap + 10) + "px";
+        this.shiftBox.classList.add("visible");
+      }
+      return;
+    }
+
+    this.drawArcs(allArcs, g, { settled: false });
+    const tScale = 1 / speed;
+    order.forEach(id => {
+      const ps = prevPosMap[id] !== undefined ? prevPosMap[id] : posMap[id];
+      this.placeCard(id, this.slotX(ps, g), g.baseY, true);
+    });
+
+    if (anim.type === "shiftInsert") {
+      const movedEl = this.cardEls[anim.movedId];
+      const fromX = this.slotX(anim.fromSlot, g);
+      const toX = this.slotX(anim.toSlot, g);
+      const liftY = Math.max(24, g.baseY - 34);
+      if (anim.shiftRange) {
+        const [s1, s2] = anim.shiftRange;
+        this.shiftBox.style.transition = "none";
+        this.shiftBox.style.left = (this.slotX(s1, g) - 5) + "px";
+        this.shiftBox.style.top = (g.baseY - 4) + "px";
+        this.shiftBox.style.height = (g.cardH + 8) + "px";
+        this.shiftBox.style.width = ((s2 - s1 + 1) * g.cardW + (s2 - s1) * g.gap + 10) + "px";
+        this.shiftBox.getBoundingClientRect();
+        this.shiftBox.style.transition = "";
+      }
+      if (this.slotEls[anim.fromSlot]) this.slotEls[anim.fromSlot].classList.add("is-hole");
+      if (movedEl) movedEl.classList.add("is-lifted");
+      this.placeCard(anim.movedId, fromX, liftY, false);
+
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        if (anim.shiftRange) {
+          this.shiftBox.classList.add("visible");
+          this.shiftBox.style.left = (this.slotX(anim.shiftRange[0] + 1, g) - 5) + "px";
+        }
+        (anim.shiftedIds || []).forEach(sid => {
+          if (this.cardEls[sid]) this.cardEls[sid].classList.add("is-shifting");
+          this.placeCard(sid, this.slotX(posMap[sid], g), g.baseY, false);
+        });
+        this.placeCard(anim.movedId, toX, liftY, false);
+      }, Math.round(170 * tScale)));
+
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        this.placeCard(anim.movedId, toX, g.baseY, false);
+        if (this.slotEls[anim.fromSlot]) this.slotEls[anim.fromSlot].classList.remove("is-hole");
+        if (anim.startPtrs) this.updatePtrs(step.ptrs, g, false);
+        this.timers.push(setTimeout(() => {
+          if (this.token !== token) return;
+          if (movedEl) movedEl.classList.remove("is-lifted");
+          (anim.shiftedIds || []).forEach(sid => {
+            if (this.cardEls[sid]) this.cardEls[sid].classList.remove("is-shifting");
+          });
+          this.drawArcs(allArcs, g, { settled: true });
+        }, Math.round(200 * tScale)));
+      }, Math.round(410 * tScale)));
+
+    } else if (anim.type === "swap") {
+      const pairs = anim.pairs || [];
+      pairs.forEach(([idA, idB]) => {
+        const pA = prevPosMap[idA], pB = prevPosMap[idB];
+        if (this.cardEls[idA]) this.cardEls[idA].classList.add("is-lifted");
+        if (this.cardEls[idB]) this.cardEls[idB].classList.add("is-lifted");
+        this.placeCard(idA, this.slotX(pA, g), Math.max(24, g.baseY - 26), false);
+        this.placeCard(idB, this.slotX(pB, g), g.baseY + 16, false);
+      });
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        pairs.forEach(([idA, idB]) => {
+          this.placeCard(idA, this.slotX(posMap[idA], g), Math.max(24, g.baseY - 26), false);
+          this.placeCard(idB, this.slotX(posMap[idB], g), g.baseY + 16, false);
+        });
+      }, Math.round(160 * tScale)));
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        order.forEach(id => this.placeCard(id, this.slotX(posMap[id], g), g.baseY, false));
+        if (anim.startPtrs) this.updatePtrs(step.ptrs, g, false);
+        this.timers.push(setTimeout(() => {
+          if (this.token !== token) return;
+          pairs.forEach(([idA, idB]) => {
+            if (this.cardEls[idA]) this.cardEls[idA].classList.remove("is-lifted");
+            if (this.cardEls[idB]) this.cardEls[idB].classList.remove("is-lifted");
+          });
+          this.drawArcs(allArcs, g, { settled: true });
+        }, Math.round(190 * tScale)));
+      }, Math.round(380 * tScale)));
+
+    } else if (anim.type === "permute") {
+      order.forEach(id => {
+        const p = prevPosMap[id], n = posMap[id];
+        if (p !== n) {
+          if (this.cardEls[id]) this.cardEls[id].classList.add("is-lifted");
+          this.placeCard(id, this.slotX(p, g), g.baseY + (n < p ? -26 : 16), false);
+        }
+      });
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        order.forEach(id => {
+          const p = prevPosMap[id], n = posMap[id];
+          const dy = n < p ? -26 : (n > p ? 16 : 0);
+          this.placeCard(id, this.slotX(n, g), g.baseY + dy, false);
+        });
+      }, Math.round(150 * tScale)));
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        order.forEach(id => this.placeCard(id, this.slotX(posMap[id], g), g.baseY, false));
+        this.timers.push(setTimeout(() => {
+          if (this.token !== token) return;
+          order.forEach(id => { if (this.cardEls[id]) this.cardEls[id].classList.remove("is-lifted"); });
+          this.drawArcs(allArcs, g, { settled: true });
+        }, Math.round(190 * tScale)));
+      }, Math.round(370 * tScale)));
+    } else {
+      order.forEach((id, sl) => this.placeCard(id, this.slotX(sl, g), g.baseY, false));
+    }
+  };
+  window.__PhysicalTrackStage = PhysicalTrackStage;
+
+  // ---- Semantically Safe Differential WAAPI SVG Motion Engine ----
+  function isActiveColor(col) {
+    if (!col) return false;
+    const s = col.toLowerCase();
+    return s.includes("primary") || s.includes("green") || s.includes("amber") || s.includes("rose") || s.includes("purple")
+      || s.includes("#2563eb") || s.includes("#059669") || s.includes("#d97706") || s.includes("#e11d48") || s.includes("#7c3aed")
+      || s.includes("#3b82f6") || s.includes("#10b981") || s.includes("#f59e0b") || s.includes("#f43f5e") || s.includes("#60a5fa");
+  }
+  function isRoseColor(col) {
+    if (!col) return false;
+    const s = col.toLowerCase();
+    return s.includes("rose") || s.includes("#e11d48") || s.includes("#f43f5e") || s.includes("#be123c") || s.includes("#dc2626");
+  }
+
+  function snapshotSvg(svg) {
+    const texts = [];
+    svg.querySelectorAll("text").forEach(t => {
+      const x = parseFloat(t.getAttribute("x") || "0");
+      const y = parseFloat(t.getAttribute("y") || "0");
+      const txt = (t.textContent || "").trim();
+      texts.push({ x, y, txt });
+    });
+    function nearestText(cx, cy, maxD) {
+      let best = null, bd = maxD;
+      for (const t of texts) {
+        const d = Math.hypot(t.x - cx, t.y - cy);
+        if (d < bd && t.txt.length > 0 && t.txt.length <= 10) { bd = d; best = t; }
+      }
+      return best ? best.txt : "";
+    }
+    const circles = new Map();
+    svg.querySelectorAll("circle").forEach(c => {
+      const cx = Math.round(parseFloat(c.getAttribute("cx") || "0"));
+      const cy = Math.round(parseFloat(c.getAttribute("cy") || "0"));
+      const r = parseFloat(c.getAttribute("r") || "0");
+      if (r < 6 || r > 45) return;
+      circles.set(cx + "," + cy, { cx, cy, r, fill: c.getAttribute("fill") || "", stroke: c.getAttribute("stroke") || "" });
+    });
+    const rects = new Map();
+    const disks = [];
+    svg.querySelectorAll("rect").forEach(r => {
+      const x = Math.round(parseFloat(r.getAttribute("x") || "0"));
+      const y = Math.round(parseFloat(r.getAttribute("y") || "0"));
+      const w = Math.round(parseFloat(r.getAttribute("width") || "0"));
+      const h = Math.round(parseFloat(r.getAttribute("height") || "0"));
+      if (w < 12 || h < 10) return;
+      const fill = r.getAttribute("fill") || "";
+      const stroke = r.getAttribute("stroke") || "";
+      if (w < 240 && h < 140) {
+        const val = nearestText(x + w / 2, y + h / 2, Math.max(w, h) * 0.52);
+        rects.set(x + "," + y + "," + w + "," + h, { x, y, w, h, fill, stroke, val });
+        if (h === 27 && y >= 100 && w >= 48 && w <= 140 && /^盘\s*\d+$/.test(val)) {
+          disks.push({ x, y, w, h, fill, val });
+        }
+      }
+    });
+    const lines = new Map();
+    svg.querySelectorAll("line").forEach(l => {
+      const x1 = Math.round(parseFloat(l.getAttribute("x1") || "0"));
+      const y1 = Math.round(parseFloat(l.getAttribute("y1") || "0"));
+      const x2 = Math.round(parseFloat(l.getAttribute("x2") || "0"));
+      const y2 = Math.round(parseFloat(l.getAttribute("y2") || "0"));
+      lines.set(x1 + "," + y1 + "," + x2 + "," + y2, { stroke: l.getAttribute("stroke") || "", sw: parseFloat(l.getAttribute("stroke-width") || "1"), dash: l.getAttribute("stroke-dasharray") || "" });
+    });
+    const paths = new Map();
+    svg.querySelectorAll("path").forEach(p => {
+      const d = (p.getAttribute("d") || "").trim();
+      if (!d) return;
+      paths.set(d, { stroke: p.getAttribute("stroke") || "", sw: parseFloat(p.getAttribute("stroke-width") || "1"), dash: p.getAttribute("stroke-dasharray") || "" });
+    });
+    const textByPos = new Map();
+    texts.forEach(t => {
+      const k = Math.round(t.x / 3) * 3 + "," + Math.round(t.y / 3) * 3;
+      textByPos.set(k, t.txt);
+    });
+    return { circles, rects, disks, lines, paths, textByPos };
+  }
+
+  window.__mountSvgMotion = function(wrapId, svgHtml, opts) {
+    const el = document.getElementById(wrapId);
+    if (!el) return;
+    opts = opts || {};
+    const oldSvg = el.querySelector("svg");
+    const prevSnap = oldSvg ? snapshotSvg(oldSvg) : null;
+    el.innerHTML = svgHtml;
+    const svg = el.querySelector("svg");
+    if (!svg) return;
+
+    const ctx = window.__mCtx || { animate: false, speed: 1 };
+    const spd = ctx.speed || 1;
+    svg.style.setProperty("--m-spd", String(spd));
+
+    // Always-on subtle living flow on active dashed arrows/arcs drawn by the original SVG
+    // Skip short legend swatches (<32px), ghost edges (opacity<0.6), and straight vertical cut dividers without markers
+    svg.querySelectorAll("path, line").forEach(edge => {
+      const dash = edge.getAttribute("stroke-dasharray") || "";
+      const st = edge.getAttribute("stroke") || "";
+      if (!dash || !isActiveColor(st)) return;
+      const op = parseFloat(edge.getAttribute("opacity") || "1");
+      if (!isNaN(op) && op < 0.6) return;
+      const hasMk = !!(edge.getAttribute("marker-end") || edge.getAttribute("marker-start"));
+      if (edge.tagName.toLowerCase() === "line") {
+        const x1 = parseFloat(edge.getAttribute("x1") || "0"), y1 = parseFloat(edge.getAttribute("y1") || "0");
+        const x2 = parseFloat(edge.getAttribute("x2") || "0"), y2 = parseFloat(edge.getAttribute("y2") || "0");
+        const len = Math.hypot(x2 - x1, y2 - y1);
+        if (len < 32) return;
+        if (!hasMk && Math.abs(x2 - x1) < 4) return;
+      } else if (typeof edge.getTotalLength === "function") {
+        try { if (edge.getTotalLength() < 32) return; } catch (e) {}
+      }
+      if (hasMk || parseFloat(edge.getAttribute("stroke-width") || "1") >= 2) {
+        edge.classList.add("m-dash-flow");
+      }
+    });
+
+    if (!ctx.animate || !prevSnap || !svg.animate) return;
+
+    const dur = d => Math.max(160, Math.round(d / spd));
+    const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const curTexts = Array.from(svg.querySelectorAll("text"));
+    function findTextsNear(cx, cy, maxD) {
+      return curTexts.filter(t => {
+        const tx = parseFloat(t.getAttribute("x") || "0");
+        const ty = parseFloat(t.getAttribute("y") || "0");
+        return Math.hypot(tx - cx, ty - cy) <= maxD;
+      });
+    }
+
+    // 1. Physical 3-stage Hanoi disk flight ONLY (strictly unique "盘 N" disks; locked rect+text!)
+    const diskAnimated = new Set();
+    if (opts.flip === "disk") {
+      svg.querySelectorAll("rect").forEach(r => {
+        const x = Math.round(parseFloat(r.getAttribute("x") || "0"));
+        const y = Math.round(parseFloat(r.getAttribute("y") || "0"));
+        const w = Math.round(parseFloat(r.getAttribute("width") || "0"));
+        const h = Math.round(parseFloat(r.getAttribute("height") || "0"));
+        if (h !== 27 || y < 100 || w < 48 || w > 140) return;
+        const near = findTextsNear(x + w / 2, y + h / 2, w * 0.45);
+        const valEl = near.find(t => /^盘\s*\d+$/.test((t.textContent || "").trim()));
+        if (!valEl) return;
+        const val = valEl.textContent.trim();
+        const old = prevSnap.disks.find(d => d.val === val && (Math.abs(d.x - x) > 25 || Math.abs(d.y - y) > 10));
+        if (!old) return;
+        diskAnimated.add(r);
+        const dx = old.x - x, dy = old.y - y;
+        const liftY = Math.min(-42, -(y - 82));
+        const kf = [
+          { transform: "translate(" + dx + "px," + dy + "px)" },
+          { transform: "translate(" + dx + "px," + liftY + "px)", offset: 0.28 },
+          { transform: "translate(0px," + liftY + "px)", offset: 0.72 },
+          { transform: "translate(0px,0px)" }
+        ];
+        const dMs = dur(560);
+        r.animate(kf, { duration: dMs, easing: ease });
+        near.forEach(t => t.animate(kf, { duration: dMs, easing: ease }));
+      });
+    }
+
+    // 2. Edge growth (stroke-dashoffset for markerless solid edges; clean fade-in for marker-end edges), coverage sweep & rejection shake
+    svg.querySelectorAll("line, path").forEach(edge => {
+      if (edge.closest("defs")) return;
+      const isLine = edge.tagName.toLowerCase() === "line";
+      const st = edge.getAttribute("stroke") || "";
+      const sw = parseFloat(edge.getAttribute("stroke-width") || "1");
+      const dash = edge.getAttribute("stroke-dasharray") || "";
+      const hasMk = !!(edge.getAttribute("marker-end") || edge.getAttribute("marker-start"));
+      if (!st || st === "none") return;
+
+      let prev = null;
+      if (isLine) {
+        const x1 = Math.round(parseFloat(edge.getAttribute("x1") || "0"));
+        const y1 = Math.round(parseFloat(edge.getAttribute("y1") || "0"));
+        const x2 = Math.round(parseFloat(edge.getAttribute("x2") || "0"));
+        const y2 = Math.round(parseFloat(edge.getAttribute("y2") || "0"));
+        prev = prevSnap.lines.get(x1 + "," + y1 + "," + x2 + "," + y2);
+        const len = Math.hypot(x2 - x1, y2 - y1);
+        if (len < 16) return;
+
+        // Newly appearing long cover line (Munkres / Checkmark)
+        if (!prev && isActiveColor(st) && sw >= 2) {
+          if (Math.abs(x2 - x1) > 105 && Math.abs(y2 - y1) < 6) {
+            edge.style.transformBox = "fill-box";
+            edge.style.transformOrigin = (x2 >= x1 ? "left center" : "right center");
+            edge.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: dur(320), easing: ease });
+            return;
+          }
+          if (Math.abs(y2 - y1) > 75 && Math.abs(x2 - x1) < 6) {
+            edge.style.transformBox = "fill-box";
+            edge.style.transformOrigin = (y2 >= y1 ? "center top" : "center bottom");
+            edge.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: dur(320), easing: ease });
+            return;
+          }
+        }
+      } else {
+        prev = prevSnap.paths.get((edge.getAttribute("d") || "").trim());
+      }
+
+      const newlyActive = (!prev && isActiveColor(st)) || (prev && prev.stroke !== st && isActiveColor(st));
+      if (!newlyActive) return;
+
+      if (opts.shakeRose && isRoseColor(st) && (dash || sw >= 2.2)) {
+        edge.style.transformBox = "fill-box";
+        edge.style.transformOrigin = "center";
+        edge.animate([
+          { transform: "translate(0px,0px)" },
+          { transform: "translate(-3.5px,2px)" },
+          { transform: "translate(3.5px,-2px)" },
+          { transform: "translate(-2px,1px)" },
+          { transform: "translate(0px,0px)" }
+        ], { duration: dur(380), easing: "ease-in-out" });
+      } else if (!dash && !hasMk && typeof edge.getTotalLength === "function") {
+        const L = Math.ceil(edge.getTotalLength() || 100);
+        if (L > 16 && L < 1400) {
+          edge.animate([
+            { strokeDasharray: L + " " + L, strokeDashoffset: L },
+            { strokeDasharray: L + " " + L, strokeDashoffset: 0 }
+          ], { duration: dur(360), easing: ease });
+        }
+      } else if (hasMk) {
+        edge.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: dur(240), easing: ease });
+      }
+    });
+
+    // 3. New node gentle spring pop + color-change pulse on <circle> (skip bulk layout switches)
+    const newCircles = [];
+    const changedCircles = [];
+    svg.querySelectorAll("circle").forEach(c => {
+      const cx = Math.round(parseFloat(c.getAttribute("cx") || "0"));
+      const cy = Math.round(parseFloat(c.getAttribute("cy") || "0"));
+      const r = parseFloat(c.getAttribute("r") || "0");
+      if (r < 6 || r > 45) return;
+      const prev = prevSnap.circles.get(cx + "," + cy);
+      if (!prev) newCircles.push(c);
+      else if (prev.fill !== (c.getAttribute("fill") || "") || prev.stroke !== (c.getAttribute("stroke") || "")) changedCircles.push(c);
+    });
+    if (newCircles.length <= 6) {
+      newCircles.forEach((c, idx) => {
+        c.style.transformBox = "fill-box"; c.style.transformOrigin = "center";
+        c.animate([{ transform: "scale(0.68)" }, { transform: "scale(1.06)", offset: 0.72 }, { transform: "scale(1)" }],
+          { duration: dur(300), delay: Math.min(idx * 24, 96), easing: ease });
+      });
+    }
+    changedCircles.forEach(c => {
+      c.style.transformBox = "fill-box"; c.style.transformOrigin = "center";
+      c.animate([{ transform: "scale(1)" }, { transform: "scale(1.10)" }, { transform: "scale(1)" }], { duration: dur(320), easing: ease });
+    });
+
+    // 4. Stack-frame slide-in ONLY for explicit stack/queue panes (never animate Hanoi disks or header badges; never hide pills behind white text!)
+    if (opts.flip === "stack") {
+      const newRects = [];
+      svg.querySelectorAll("rect").forEach(r => {
+        if (diskAnimated.has(r)) return;
+        const x = Math.round(parseFloat(r.getAttribute("x") || "0"));
+        const y = Math.round(parseFloat(r.getAttribute("y") || "0"));
+        const w = Math.round(parseFloat(r.getAttribute("width") || "0"));
+        const h = Math.round(parseFloat(r.getAttribute("height") || "0"));
+        if (w < 18 || h < 16 || w >= 240 || h >= 120 || y < 60) return;
+        if (!prevSnap.rects.has(x + "," + y + "," + w + "," + h)) newRects.push({ r, x, y, w, h });
+      });
+      if (newRects.length <= 4) {
+        newRects.forEach((it, idx) => {
+          const kf = [{ opacity: 0.2, transform: "translateY(-14px)" }, { opacity: 1, transform: "translateY(0px)" }];
+          const dMs = dur(280);
+          it.r.animate(kf, { duration: dMs, delay: idx * 24, easing: ease });
+          findTextsNear(it.x + it.w / 2, it.y + it.h / 2, Math.max(it.w, it.h) * 0.45)
+            .forEach(t => t.animate(kf, { duration: dMs, delay: idx * 24, easing: ease }));
+        });
+      }
+    }
+
+    // 5. Crisp value-change pulse on modified <text> cells & newly appearing ✓/0*/0' marks
+    curTexts.forEach(t => {
+      const x = parseFloat(t.getAttribute("x") || "0");
+      const y = parseFloat(t.getAttribute("y") || "0");
+      const txt = (t.textContent || "").trim();
+      if (!txt) return;
+      const pk = Math.round(x / 3) * 3 + "," + Math.round(y / 3) * 3;
+      const oldTxt = prevSnap.textByPos.get(pk);
+      if (oldTxt !== undefined && oldTxt !== txt && txt.length <= 14) {
+        t.style.transformBox = "fill-box"; t.style.transformOrigin = "center";
+        t.animate([{ transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: dur(320), easing: ease });
+      } else if (oldTxt === undefined && /^(?:✓|0\*|0'|×)$/.test(txt)) {
+        t.style.transformBox = "fill-box"; t.style.transformOrigin = "center";
+        t.animate([{ opacity: 0.2, transform: "scale(0.55)" }, { opacity: 1, transform: "scale(1.14)", offset: 0.7 }, { opacity: 1, transform: "scale(1)" }],
+          { duration: dur(300), easing: ease });
+      }
+    });
+  };
+})();
+/* === MOTION_V7_JS_END === */
+
 
   function goSec(idx) {
     stopAllPlayers();
@@ -2457,7 +3339,7 @@ ClosestPairDivide(X, Y_S):
     svg += `<text x="230" y="331" text-anchor="middle" font-size="12.2" fill="var(--muted)">右半须取 A[⌊n/2⌋+1 .. n]，避免 n=2 时无限递归</text>
       <text x="750" y="331" text-anchor="middle" font-size="12.2" fill="var(--muted)">每层总合并量为 n，共 log₂8 = 3 层 ⇒ Θ(n log n)</text>
     </svg>`;
-    document.getElementById("msSvgWrap").innerHTML = svg;
+    window.__mountSvgMotion("msSvgWrap", svg, {flip:"none"});
   }
 
   bindPlayerControls({
@@ -2474,126 +3356,561 @@ ClosestPairDivide(X, Y_S):
   });
 
   /* ==================== 2. 快速排序双方案同步对比 (7 步 a~g) ==================== */
+  let qsMode = "lomuto"; // "lomuto" | "compare"
+  let qsIdx = 0;
+  let qsCmpIdx = 0;
+  let __qsStage = null;
+  let __qsLastIdx = 0;
+  let __qsStageA = null;
+  let __qsStageB = null;
+  let __qsCmpLastIdx = 0;
+
+  const __QS_ITEMS = [
+    { id: "c6",   label: "6",   group: "" },
+    { id: "c19s", label: "19*", group: "grp-rose" },
+    { id: "c4s",  label: "4*",  group: "grp-amber" },
+    { id: "c13",  label: "13",  group: "" },
+    { id: "c19",  label: "19",  group: "grp-rose" },
+    { id: "c4",   label: "4",   group: "grp-amber" },
+    { id: "c10",  label: "10",  group: "" }
+  ];
+
+  // Mode 1: Real, complete textbook Lomuto QuickSort(A, 1, 7) — 15 verified steps
   const QS_STEPS = [
     {
-      label: "(a)",
-      title: "步骤 (a)：选末位 10 作主元，双方案同步启动",
-      a: { arr: ["6","19*","4*","13","19","4","10"], i: 0, j: 6, swap: null, note: "双向：i 指 [1](6)，j 指主元 [7](10)" },
-      b: { arr: ["6","19*","4*","13","19","4","10"], i: 0, j: 0, shift: null, note: "同向：6 ≤ 10，i, j 同指 [1](6)" }
+      phase: 1,
+      title: "步骤 1 · QuickSort(1, 7) 启动：选末位主元 x = A[7] = 10",
+      code: "x ← A[7] = 10;  i ← 0;  j ← 1..6",
+      note: "标准 Lomuto 划分：i 维护 ≤10 区右边界（初始为 0，即空区），j 从 [1] 开始顺序扫描。",
+      order: ["c6","c19s","c4s","c13","c19","c4","c10"],
+      range: [0, 6], pivotId: "c10", settled: [], dimmed: [], comparing: ["c10"],
+      ptrs: [{ key: "i", label: "i=0", slot: -1, cls: "" }, { key: "j", label: "j", slot: 0, cls: "p-j" }],
+      anim: null,
+      stab: "初始相对序：4*→4 · 19*→19", stabCls: "info",
+      treeActive: ["1-7"], treeDone: []
     },
     {
-      label: "(b)",
-      title: "步骤 (b)：上轨 i 遇 19*；下轨 j 扩大于区",
-      a: { arr: ["6","19*","4*","13","19","4","10"], i: 1, j: 6, swap: null, note: "6 ≤ 10 跳过，i 停在 [2](19* > 10)" },
-      b: { arr: ["6","19*","4*","13","19","4","10"], i: 0, j: 1, shift: null, note: "19* > 10，j 扩至 [2]，i 仍停 [1]" }
+      phase: 1,
+      title: "步骤 2 · Partition(1, 7)：j=1(6≤10) 原地入左区，j=2(19*>10) 跳过",
+      code: "j=1: 6 ≤ 10 ⇒ i=1 (原位);   j=2: 19* > 10 ⇒ 跳过",
+      note: "A[1]=6 ≤ 10 原位纳入 ≤10 区（i 进至 [1]）；A[2]=19* > 10 留入 >10 区，i 保持 [1] 不动。",
+      order: ["c6","c19s","c4s","c13","c19","c4","c10"],
+      range: [0, 6], pivotId: "c10", settled: [], dimmed: [], comparing: ["c6","c19s"],
+      ptrs: [{ key: "i", label: "i", slot: 0, cls: "" }, { key: "j", label: "j", slot: 1, cls: "p-j" }],
+      anim: null,
+      stab: "相对序未变：4*→4 · 19*→19", stabCls: "info",
+      treeActive: ["1-7"], treeDone: []
     },
     {
-      label: "(c)",
-      title: "步骤 (c)：上轨交换 19*↔10；下轨插入 4*",
-      a: { arr: ["6","10","4*","13","19","4","19*"], i: 1, j: 5, swap: [1, 6], note: "交换 [2](19*) ↔ [7](10)，j 左移至 [6](4 ≤ 10)" },
-      b: { arr: ["6","4*","19*","13","19","4","10"], i: 1, j: 2, shift: [1, 2], note: "4* ≤ 10 插入 [2]，19* 右移至 [3]，i=2, j=3" }
+      phase: 1,
+      title: "步骤 3 · Partition(1, 7)：j=3 遇 4* ≤ 10 ⇒ i=2，swap(A[2], A[3])",
+      code: "j=3: A[3]=4* ≤ 10 ⇒ i ← 2;  swap(A[2]=19*, A[3]=4*)",
+      note: "发现 ≤10 的元素 4*，先令 i++ 到 [2]（大于区首元 19*），再直接原地交换 A[2] 与 A[3]（O(1) 代价，无需整体平移）。",
+      order: ["c6","c4s","c19s","c13","c19","c4","c10"],
+      range: [0, 6], pivotId: "c10", settled: [], dimmed: [], comparing: [],
+      ptrs: [{ key: "i", label: "i", slot: 1, cls: "" }, { key: "j", label: "j", slot: 2, cls: "p-j" }],
+      anim: {
+        type: "swap", pairs: [["c19s","c4s"]],
+        arcs: [{ from: 1, to: 2, color: "#2563eb", label: "swap(A[2], A[3])：19* ↔ 4*", bidirectional: true }]
+      },
+      stab: "相对序未变：4*→4 · 19*→19", stabCls: "info",
+      treeActive: ["1-7"], treeDone: []
     },
     {
-      label: "(d)",
-      title: "步骤 (d)：上轨 4 跑到 4* 前！下轨扩 13",
-      a: { arr: ["6","4","4*","13","19","10","19*"], i: 2, j: 5, swap: [1, 5], note: "交换 [2](10) ↔ [6](4)，4 与 4* 相对次序已翻转！" },
-      b: { arr: ["6","4*","19*","13","19","4","10"], i: 1, j: 3, shift: null, note: "13 > 10 归入大于区，j=4，i 不动" }
+      phase: 1,
+      title: "步骤 4 · Partition(1, 7)：j=4(13)、j=5(19) 均 > 10，连续跳过",
+      code: "j=4: 13 > 10;   j=5: 19 > 10  ⇒  i 仍停 [2]",
+      note: "大于主元区扩展为 [3..5] = [19*, 13, 19]，此时 ≤10 区为 [1..2] = [6, 4*]。",
+      order: ["c6","c4s","c19s","c13","c19","c4","c10"],
+      range: [0, 6], pivotId: "c10", settled: [], dimmed: [], comparing: ["c13","c19"],
+      ptrs: [{ key: "i", label: "i", slot: 1, cls: "" }, { key: "j", label: "j", slot: 4, cls: "p-j" }],
+      anim: null,
+      stab: "相对序未变：4*→4 · 19*→19", stabCls: "info",
+      treeActive: ["1-7"], treeDone: []
     },
     {
-      label: "(e)",
-      title: "步骤 (e)：上轨 i 停 13；下轨扩 19 入大于区",
-      a: { arr: ["6","4","4*","13","19","10","19*"], i: 3, j: 5, swap: null, note: "4* ≤ 10 跳过，i 右移停在 [4](13 > 10)" },
-      b: { arr: ["6","4*","19*","13","19","4","10"], i: 1, j: 4, shift: null, note: "19 > 10 归入大于区，j=5，i 不动" }
+      phase: 1,
+      title: "步骤 5 · Partition(1, 7)：j=6 遇 4 ≤ 10 ⇒ swap(A[3], A[6])（暴露不稳定！）",
+      code: "j=6: A[6]=4 ≤ 10 ⇒ i ← 3;  swap(A[3]=19*, A[6]=4)",
+      note: "为了维持单趟 Θ(n)，直接把大于区首元 A[3]=19* 与 A[6]=4 远距交换——19* 飞到 19 之后，原地快排的不稳定性在此暴露！",
+      order: ["c6","c4s","c4","c13","c19","c19s","c10"],
+      range: [0, 6], pivotId: "c10", settled: [], dimmed: [], comparing: [],
+      ptrs: [{ key: "i", label: "i", slot: 2, cls: "" }, { key: "j", label: "j", slot: 5, cls: "p-j" }],
+      anim: {
+        type: "swap", pairs: [["c19s","c4"]],
+        arcs: [{ from: 2, to: 5, color: "#e11d48", label: "swap(A[3], A[6])：19* ↔ 4（19→19* 失序！）", bidirectional: true }]
+      },
+      stab: "✗ 不稳定暴露：19 已在 19* 前（19→19*）", stabCls: "bad",
+      treeActive: ["1-7"], treeDone: []
     },
     {
-      label: "(f)",
-      title: "步骤 (f)：上轨换 13↔10；下轨整体右移保序",
-      a: { arr: ["6","4","4*","10","19","13","19*"], i: 3, j: 4, swap: [3, 5], note: "交换 [4](13) ↔ [6](10)，j 左移至 [5](19)" },
-      b: { arr: ["6","4*","4","19*","13","19","10"], i: 2, j: 5, shift: [2, 5], note: "4 ≤ 10 插入 [3]，[19*,13,19] 整体右移保序！" }
+      phase: 1,
+      title: "步骤 6 · Partition(1, 7) 收尾：swap(A[4], A[7])，主元 10 归位 m=4！",
+      code: "swap(A[i+1]=A[4]=13, A[7]=10);   return m = 4",
+      note: "扫描结束，主元 10 落入最终位置 [4] 永不再动！左侧 [1..3] 全部 ≤10，右侧 [5..7] 全部 >10。",
+      order: ["c6","c4s","c4","c10","c19","c19s","c13"],
+      range: [0, 6], pivotId: "c10", settled: ["c10"], dimmed: [], comparing: [],
+      ptrs: [{ key: "i", label: "m=4", slot: 3, cls: "p-g" }, { key: "j", label: "r=7", slot: 6, cls: "p-j" }],
+      anim: {
+        type: "swap", pairs: [["c13","c10"]],
+        arcs: [{ from: 3, to: 6, color: "#059669", label: "主元归位：swap(A[4], A[7])", bidirectional: true }]
+      },
+      stab: "主元 10 归位 [4] ✓ ｜ 划为 [1..3] 与 [5..7]", stabCls: "ok",
+      treeActive: ["1-7"], treeDone: ["1-7"]
     },
     {
-      label: "(g)",
-      title: "步骤 (g) 终态：上轨不稳定 vs 下轨保序高移",
-      a: { arr: ["6","4","4*","10","19","13","19*"], i: 3, j: 3, swap: null, note: "终态：4 在 4* 前、19 在 19* 前 → 相同元素位置改变（不稳定）" },
-      b: { arr: ["6","4*","4","10","19*","13","19"], i: 2, j: 6, shift: [3, 6], note: "终态：主元 10 插入 [4]，4* 在 4 前、19* 在 19 前（保序）" }
+      phase: 2,
+      title: "步骤 7 · 递归左支 QuickSort(1, 3)：排除 m=4，处理 [6, 4*, 4]",
+      code: "QuickSort(A, 1, m-1=3)   // 选末位主元 x = A[3] = 4, i = 0",
+      note: "必须传入 m−1=3（绝不可含 m）防止死循环；右侧 [5..7] 压栈暂挂，先递归排序左区间 [1..3]。",
+      order: ["c6","c4s","c4","c10","c19","c19s","c13"],
+      range: [0, 2], pivotId: "c4", settled: ["c10"], dimmed: ["c10","c19","c19s","c13"], comparing: ["c4"],
+      ptrs: [{ key: "i", label: "i=0", slot: -1, cls: "" }, { key: "j", label: "j", slot: 0, cls: "p-j" }],
+      anim: null,
+      stab: "递归左支 [1..3] ｜ 右支 [5..7] 待排", stabCls: "info",
+      treeActive: ["1-3"], treeDone: ["1-7"]
+    },
+    {
+      phase: 1,
+      title: "步骤 8 · Partition(1, 3)：j=1(6>4) 跳过，j=2(4*≤4) ⇒ swap(A[1], A[2])",
+      code: "j=1: 6 > 4 跳过;   j=2: 4* ≤ 4 ⇒ i ← 1;  swap(A[1]=6, A[2]=4*)",
+      note: "区间 [1..3] 内扫描：6 > 4 跳过，随后 4* ≤ 4 使 i 进至 [1] 并与 6 交换，数组左段变为 [4*, 6, 4]。",
+      order: ["c4s","c6","c4","c10","c19","c19s","c13"],
+      range: [0, 2], pivotId: "c4", settled: ["c10"], dimmed: ["c10","c19","c19s","c13"], comparing: [],
+      ptrs: [{ key: "i", label: "i", slot: 0, cls: "" }, { key: "j", label: "j", slot: 1, cls: "p-j" }],
+      anim: {
+        type: "swap", pairs: [["c6","c4s"]],
+        arcs: [{ from: 0, to: 1, color: "#2563eb", label: "swap(A[1], A[2])：6 ↔ 4*", bidirectional: true }]
+      },
+      stab: "左支划分中：≤4 区 = [4*]", stabCls: "info",
+      treeActive: ["1-3"], treeDone: ["1-7"]
+    },
+    {
+      phase: 1,
+      title: "步骤 9 · Partition(1, 3) 收尾：swap(A[2], A[3])，主元 4 归位 m=2！",
+      code: "swap(A[i+1]=A[2]=6, A[3]=4);   return m = 2",
+      note: "左支主元 4 归位于 [2] ✓，左支被均衡拆分为两个长度为 1 的子区间 [1..1] 与 [3..3]。",
+      order: ["c4s","c4","c6","c10","c19","c19s","c13"],
+      range: [0, 2], pivotId: "c4", settled: ["c10","c4"], dimmed: ["c10","c19","c19s","c13"], comparing: [],
+      ptrs: [{ key: "i", label: "m=2", slot: 1, cls: "p-g" }, { key: "j", label: "r=3", slot: 2, cls: "p-j" }],
+      anim: {
+        type: "swap", pairs: [["c6","c4"]],
+        arcs: [{ from: 1, to: 2, color: "#059669", label: "主元归位：swap(A[2], A[3])", bidirectional: true }]
+      },
+      stab: "主元 4 归位 [2] ✓ ｜ 拆出 [1..1] 与 [3..3]", stabCls: "ok",
+      treeActive: ["1-3"], treeDone: ["1-7","1-3"]
+    },
+    {
+      phase: 0,
+      title: "步骤 10 · 基例判定：QS(1, 1) 与 QS(3, 3) 满足 p ≥ r，直接返回！",
+      code: "QuickSort(1, 1): p ≥ r ⇒ return;   QuickSort(3, 3): p ≥ r ⇒ return",
+      note: "单元素区间天然有序，命中基例直接返回！左半区间 [4*, 4, 6] 与主元 10 全部归位 ✓。",
+      order: ["c4s","c4","c6","c10","c19","c19s","c13"],
+      range: [0, 2], pivotId: null, settled: ["c4s","c4","c6","c10"], dimmed: ["c10","c19","c19s","c13"], comparing: [],
+      ptrs: [{ key: "i", label: "p=r=1 ✓", slot: 0, cls: "p-g" }, { key: "j", label: "p=r=3 ✓", slot: 2, cls: "p-g" }],
+      anim: null,
+      stab: "左半 [1..4] 全部归位 ✓", stabCls: "ok",
+      treeActive: ["1-1","3-3"], treeDone: ["1-7","1-3","1-1","3-3"]
+    },
+    {
+      phase: 2,
+      title: "步骤 11 · 递归右支 QuickSort(5, 7)：处理 [19, 19*, 13]，选主元 13",
+      code: "QuickSort(A, 5, 7): x ← 13, i ← 4;   j=5(19), j=6(19*) 均 > 13 跳过",
+      note: "左支完全返回后，进入右支 [5..7]。末位主元 13 是该区间最小值，j=5, 6 均大于 13，i 停在 4（≤13 区为空）。",
+      order: ["c4s","c4","c6","c10","c19","c19s","c13"],
+      range: [4, 6], pivotId: "c13", settled: ["c4s","c4","c6","c10"], dimmed: ["c4s","c4","c6","c10"], comparing: ["c19","c19s"],
+      ptrs: [{ key: "i", label: "i=4", slot: 3, cls: "" }, { key: "j", label: "j", slot: 5, cls: "p-j" }],
+      anim: null,
+      stab: "递归右支 [5..7] ｜ 13 为区间最小元", stabCls: "info",
+      treeActive: ["5-7"], treeDone: ["1-7","1-3","1-1","3-3"]
+    },
+    {
+      phase: 1,
+      title: "步骤 12 · Partition(5, 7) 收尾：swap(A[5], A[7])，主元 13 归位 m=5！",
+      code: "swap(A[i+1]=A[5]=19, A[7]=13);   return m = 5",
+      note: "13 归位于 [5] ✓，产生 0:2 偏斜划分（左空 [5..4]、右 [6..7]）。注意此次 swap(19, 13) 恰好把 19 再次换到 19* 后，但算法本身并不保证稳定。",
+      order: ["c4s","c4","c6","c10","c13","c19s","c19"],
+      range: [4, 6], pivotId: "c13", settled: ["c4s","c4","c6","c10","c13"], dimmed: ["c4s","c4","c6","c10"], comparing: [],
+      ptrs: [{ key: "i", label: "m=5", slot: 4, cls: "p-g" }, { key: "j", label: "r=7", slot: 6, cls: "p-j" }],
+      anim: {
+        type: "swap", pairs: [["c19","c13"]],
+        arcs: [{ from: 4, to: 6, color: "#059669", label: "主元归位：swap(A[5], A[7])", bidirectional: true }]
+      },
+      stab: "主元 13 归位 [5] ✓ ｜ 划出 [5..4] 与 [6..7]", stabCls: "ok",
+      treeActive: ["5-7"], treeDone: ["1-7","1-3","1-1","3-3","5-7"]
+    },
+    {
+      phase: 0,
+      title: "步骤 13 · 基例返回 QS(5, 4)，转入右子支 QuickSort(6, 7)",
+      code: "QS(5, 4): p=5 > r=4 空区间返回;   进入 QS(6, 7): x ← A[7]=19, i ← 5",
+      note: "左支 p > r 直接触发基例返回；随后对 [6..7] = [19*, 19] 选取末位主元 19 开始扫描。",
+      order: ["c4s","c4","c6","c10","c13","c19s","c19"],
+      range: [5, 6], pivotId: "c19", settled: ["c4s","c4","c6","c10","c13"], dimmed: ["c4s","c4","c6","c10","c13"], comparing: ["c19s","c19"],
+      ptrs: [{ key: "i", label: "i=5", slot: 4, cls: "" }, { key: "j", label: "j", slot: 5, cls: "p-j" }],
+      anim: null,
+      stab: "QS(5,4) 命中 p>r 基例 ｜ 处理 [6..7]", stabCls: "info",
+      treeActive: ["5-4","6-7"], treeDone: ["1-7","1-3","1-1","3-3","5-7","5-4"]
+    },
+    {
+      phase: 1,
+      title: "步骤 14 · Partition(6, 7)：m=7 归位，QS(6, 6) 与 QS(8, 7) 均基例返回",
+      code: "j=6: 19* ≤ 19 ⇒ i=6;  m=7 ✓;  QS(6,6) 与 QS(8,7) 满足 p ≥ r 返回",
+      note: "19* ≤ 19 原地不动，主元 19 归位 [7] ✓，剩余单元素左支 QS(6, 6) 与空右支 QS(8, 7) 均命中基例直接返回。",
+      order: ["c4s","c4","c6","c10","c13","c19s","c19"],
+      range: [5, 6], pivotId: "c19", settled: ["c4s","c4","c6","c10","c13","c19s","c19"], dimmed: ["c4s","c4","c6","c10","c13"], comparing: [],
+      ptrs: [{ key: "i", label: "p=r=6 ✓", slot: 5, cls: "p-g" }, { key: "j", label: "m=7 ✓", slot: 6, cls: "p-g" }],
+      anim: null,
+      stab: "全部子区间递归结束 ✓", stabCls: "ok",
+      treeActive: ["6-7","6-6","8-7"], treeDone: ["1-7","1-3","1-1","3-3","5-7","5-4","6-7","6-6","8-7"]
+    },
+    {
+      phase: 3,
+      title: "步骤 15 · 免合并收尾：O(1) 合并，全数组自然有序！",
+      code: "Return ⇒ A = [4*, 4, 6, 10, 13, 19*, 19]   // 合并代价 O(1)",
+      note: "每轮划分已把主元放至最终下标并隔离左右大小，递归全部返回后整体自然有序，无需任何合并操作（Round 1 曾颠倒 19* 与 19，故原地快排为不稳定排序）。",
+      order: ["c4s","c4","c6","c10","c13","c19s","c19"],
+      range: [0, 6], pivotId: null, settled: ["c4s","c4","c6","c10","c13","c19s","c19"], dimmed: [], comparing: [],
+      ptrs: [],
+      anim: null,
+      stab: "✓ 排序完成 ｜ 原地 O(log n) 栈 · 不稳定", stabCls: "ok",
+      treeActive: [], treeDone: ["1-7","1-3","1-1","3-3","5-7","5-4","6-7","6-6","8-7"]
     }
   ];
-  let qsIdx = 0;
 
-  function renderQS() {
-    const st = QS_STEPS[qsIdx];
-    document.getElementById("qsHeadline").textContent = st.title;
-    document.getElementById("qsCounter").textContent = `${qsIdx + 1} / ${QS_STEPS.length}`;
-    document.getElementById("qsPrev").disabled = qsIdx === 0;
-    document.getElementById("qsNext").disabled = qsIdx === QS_STEPS.length - 1;
-
-    function drawTrack(yTop, badge, badgeCol, data, isFinal, isUnstable) {
-      let g = `<rect x="10" y="${yTop}" width="625" height="128" rx="11" fill="var(--alt)" stroke="var(--border)"/>
-        <text x="24" y="${yTop + 23}" font-size="13.5" font-weight="800" fill="${badgeCol}">${badge}</text>
-        <text x="622" y="${yTop + 23}" text-anchor="end" font-size="12" font-weight="600" fill="var(--muted)">${data.note}</text>`;
-      const startX = 48, cellW = 76, cellH = 40, cellY = yTop + 56;
-      data.arr.forEach((val, idx) => {
-        const cx = startX + idx * cellW;
-        let fill = "var(--surface)", stroke = "var(--border-strong)", tCol = "var(--text)";
-        if (val === "10") { fill = "var(--slate-soft)"; stroke = "var(--primary)"; tCol = "var(--primary)"; }
-        else if (val === "4*" || val === "4") { fill = "var(--amber-soft)"; stroke = "var(--amber)"; tCol = "var(--amber)"; }
-        else if (val === "19*" || val === "19") { fill = "var(--rose-soft)"; stroke = "var(--rose)"; tCol = "var(--rose)"; }
-        g += `<rect x="${cx}" y="${cellY}" width="${cellW - 8}" height="${cellH}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${val === "10" ? 2.2 : 1.5}"/>
-          <text x="${cx + (cellW - 8) / 2}" y="${cellY + 25}" text-anchor="middle" font-size="15" font-weight="800" fill="${tCol}">${val}</text>
-          <text x="${cx + (cellW - 8) / 2}" y="${cellY + 56}" text-anchor="middle" font-size="11.5" fill="var(--muted)">[${idx + 1}]</text>`;
-      });
-
-      // Pointers i, j
-      const ix = startX + data.i * cellW + (cellW - 8) / 2;
-      const jx = startX + data.j * cellW + (cellW - 8) / 2;
-      if (data.i === data.j) {
-        g += `<text x="${ix}" y="${cellY - 11}" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--primary)">i, j ↓</text>`;
-      } else {
-        g += `<text x="${ix}" y="${cellY - 11}" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--primary)">i ↓</text>`;
-        g += `<text x="${jx}" y="${cellY - 11}" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--purple)">j ↓</text>`;
+  // Mode 2: Restored 7-step Dual-Track Stability Comparison (双向交替交换 vs 同向指针平移插入)
+  // All 7 steps belong strictly to Phase 2 (选主元并划分), with accurate startPtrs -> post-swap ptrs & transient arcs!
+  const QS_CMP_STEPS = [
+    {
+      title: "对比 (a)：选末位 10 作主元，两类划分方案同步启动",
+      a: {
+        order: ["c6","c19s","c4s","c13","c19","c4","c10"], pivotId: "c10",
+        ptrs: [{ key: "i", label: "i", slot: 0, cls: "" }, { key: "j", label: "j", slot: 6, cls: "p-j" }],
+        anim: null, stab: "初态：4*→4 · 19*→19", stabCls: "info",
+        note: "双向：i 指 [1](6)，j 指主元 [7](10)"
+      },
+      b: {
+        order: ["c6","c19s","c4s","c13","c19","c4","c10"], pivotId: "c10", range: [0, 0],
+        ptrs: [{ key: "ij", label: "i, j", slot: 0, cls: "p-ij" }],
+        anim: null, stab: "✓ 保序：4*→4, 19*→19", stabCls: "ok",
+        note: "同向：6 ≤ 10，i, j 同指 [1](6)"
       }
-
-      if (data.swap) {
-        const x1 = startX + data.swap[0] * cellW + 34, x2 = startX + data.swap[1] * cellW + 34;
-        g += `<path d="M${x1},${cellY + 42} Q${(x1 + x2) / 2},${cellY + 67} ${x2},${cellY + 42}" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-dasharray="3,2"/>`;
+    },
+    {
+      title: "对比 (b)：上轨 i 遇 19*；下轨 j 扩大于区",
+      a: {
+        order: ["c6","c19s","c4s","c13","c19","c4","c10"], pivotId: "c10", comparing: ["c19s","c10"],
+        ptrs: [{ key: "i", label: "i", slot: 1, cls: "" }, { key: "j", label: "j", slot: 6, cls: "p-j" }],
+        anim: null, stab: "顺序未变：4*→4 · 19*→19", stabCls: "info",
+        note: "6 ≤ 10 跳过，i 停在 [2](19* > 10)"
+      },
+      b: {
+        order: ["c6","c19s","c4s","c13","c19","c4","c10"], pivotId: "c10", range: [0, 0], comparing: ["c19s"],
+        ptrs: [{ key: "i", label: "i", slot: 0, cls: "" }, { key: "j", label: "j", slot: 1, cls: "p-j" }],
+        anim: null, stab: "✓ 保序：4*→4, 19*→19", stabCls: "ok",
+        note: "19* > 10，j 扩至 [2]，i 仍停 [1]"
       }
-      if (data.shift) {
-        const x1 = startX + data.shift[0] * cellW + 4, x2 = startX + data.shift[1] * cellW + 64;
-        g += `<rect x="${x1}" y="${cellY - 3}" width="${x2 - x1}" height="${cellH + 6}" rx="9" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-dasharray="4,2"/>`;
+    },
+    {
+      title: "对比 (c)：上轨交换 19*↔10；下轨插入 4* 并右移 19*",
+      a: {
+        order: ["c6","c10","c4s","c13","c19","c4","c19s"], pivotId: "c10",
+        ptrs: [{ key: "i", label: "i", slot: 1, cls: "" }, { key: "j", label: "j", slot: 5, cls: "p-j" }],
+        anim: {
+          type: "swap", pairs: [["c19s","c10"]],
+          startPtrs: [{ key: "i", label: "i", slot: 1, cls: "" }, { key: "j", label: "j", slot: 6, cls: "p-j" }],
+          arcs: [{ from: 1, to: 6, color: "#e11d48", label: "已交换 [2](19*) ↔ [7](10)，j 左移至 [6]", bidirectional: true, transient: true }]
+        },
+        stab: "✗ 19* 飞至末尾：19→19* 失序！", stabCls: "bad",
+        note: "交换 [2](19*) ↔ [7](10)，随后 j 左移至 [6](4 ≤ 10)"
+      },
+      b: {
+        order: ["c6","c4s","c19s","c13","c19","c4","c10"], pivotId: "c10", range: [0, 1],
+        ptrs: [{ key: "i", label: "i", slot: 1, cls: "" }, { key: "j", label: "j", slot: 2, cls: "p-j" }],
+        anim: {
+          type: "shiftInsert", movedId: "c4s", fromSlot: 2, toSlot: 1,
+          shiftRange: [1, 1], shiftedIds: ["c19s"],
+          arcs: [{ from: 2, to: 1, color: "#059669", label: "4* 插入 [2]，19* 右移至 [3]", transient: true }]
+        },
+        stab: "✓ 保序：4*→4, 19*→19", stabCls: "ok",
+        note: "4* ≤ 10 插入 [2]，19* 右移至 [3]，i=2, j=3"
       }
-      if (isFinal) {
-        const fCol = isUnstable ? "var(--rose)" : "var(--green)";
-        const fBg = isUnstable ? "var(--rose-soft)" : "var(--green-soft)";
-        const fTxt = isUnstable ? "✗ 不稳定：4→4*, 19→19*" : "✓ 保序：4*→4, 19*→19";
-        g += `<rect x="434" y="${yTop + 99}" width="192" height="23" rx="6" fill="${fBg}" stroke="${fCol}"/>
-          <text x="530" y="${yTop + 115}" text-anchor="middle" font-size="11.8" font-weight="800" fill="${fCol}">${fTxt}</text>`;
+    },
+    {
+      title: "对比 (d)：上轨 4 跑到 4* 前！下轨扩 13 入大于区",
+      a: {
+        order: ["c6","c4","c4s","c13","c19","c10","c19s"], pivotId: "c10",
+        ptrs: [{ key: "i", label: "i", slot: 2, cls: "" }, { key: "j", label: "j", slot: 5, cls: "p-j" }],
+        anim: {
+          type: "swap", pairs: [["c10","c4"]],
+          startPtrs: [{ key: "i", label: "i", slot: 1, cls: "" }, { key: "j", label: "j", slot: 5, cls: "p-j" }],
+          arcs: [{ from: 1, to: 5, color: "#e11d48", label: "已交换 [2](10) ↔ [6](4)，4 越过 4*!", bidirectional: true, transient: true }]
+        },
+        stab: "✗ 双双失序：4→4*, 19→19*", stabCls: "bad",
+        note: "交换 [2](10) ↔ [6](4)，随后 i 右移至 [3]；4 与 4* 次序已翻转！"
+      },
+      b: {
+        order: ["c6","c4s","c19s","c13","c19","c4","c10"], pivotId: "c10", range: [0, 1], comparing: ["c13"],
+        ptrs: [{ key: "i", label: "i", slot: 1, cls: "" }, { key: "j", label: "j", slot: 3, cls: "p-j" }],
+        anim: null, stab: "✓ 保序：4*→4, 19*→19", stabCls: "ok",
+        note: "13 > 10 归入大于区，j=4，i 不动"
       }
-      return g;
+    },
+    {
+      title: "对比 (e)：上轨 i 停 13；下轨扩 19 入大于区",
+      a: {
+        order: ["c6","c4","c4s","c13","c19","c10","c19s"], pivotId: "c10", comparing: ["c13","c10"],
+        ptrs: [{ key: "i", label: "i", slot: 3, cls: "" }, { key: "j", label: "j", slot: 5, cls: "p-j" }],
+        anim: null, stab: "✗ 双双失序：4→4*, 19→19*", stabCls: "bad",
+        note: "4* ≤ 10 跳过，i 右移停在 [4](13 > 10)"
+      },
+      b: {
+        order: ["c6","c4s","c19s","c13","c19","c4","c10"], pivotId: "c10", range: [0, 1], comparing: ["c19"],
+        ptrs: [{ key: "i", label: "i", slot: 1, cls: "" }, { key: "j", label: "j", slot: 4, cls: "p-j" }],
+        anim: null, stab: "✓ 保序：4*→4, 19*→19", stabCls: "ok",
+        note: "19 > 10 归入大于区，j=5，i 不动"
+      }
+    },
+    {
+      title: "对比 (f)：上轨换 13↔10；下轨三连块整体右移保序",
+      a: {
+        order: ["c6","c4","c4s","c10","c19","c13","c19s"], pivotId: "c10",
+        ptrs: [{ key: "i", label: "i", slot: 3, cls: "" }, { key: "j", label: "j", slot: 4, cls: "p-j" }],
+        anim: {
+          type: "swap", pairs: [["c13","c10"]],
+          startPtrs: [{ key: "i", label: "i", slot: 3, cls: "" }, { key: "j", label: "j", slot: 5, cls: "p-j" }],
+          arcs: [{ from: 3, to: 5, color: "#e11d48", label: "已交换 [4](13) ↔ [6](10)，j 左移至 [5]", bidirectional: true, transient: true }]
+        },
+        stab: "✗ 双双失序：4→4*, 19→19*", stabCls: "bad",
+        note: "交换 [4](13) ↔ [6](10)，随后 j 左移至 [5](19)"
+      },
+      b: {
+        order: ["c6","c4s","c4","c19s","c13","c19","c10"], pivotId: "c10", range: [0, 2],
+        ptrs: [{ key: "i", label: "i", slot: 2, cls: "" }, { key: "j", label: "j", slot: 5, cls: "p-j" }],
+        anim: {
+          type: "shiftInsert", movedId: "c4", fromSlot: 5, toSlot: 2,
+          shiftRange: [2, 4], shiftedIds: ["c19s","c13","c19"],
+          arcs: [{ from: 5, to: 2, color: "#059669", label: "4 插入 [3]，[19*,13,19] 整体右移 +1", transient: true }]
+        },
+        stab: "✓ 保序：4*→4, 19*→19", stabCls: "ok",
+        note: "4 ≤ 10 插入 [3]，[19*,13,19] 整体右移保序（但单趟退化至 O(n²)）！"
+      }
+    },
+    {
+      title: "对比 (g) 终态：上轨不稳定 O(n) vs 下轨保序高移 O(n²)",
+      a: {
+        order: ["c6","c4","c4s","c10","c19","c13","c19s"], pivotId: "c10", settled: ["c10"],
+        ptrs: [{ key: "ij", label: "i, j 相遇", slot: 3, cls: "p-ij" }],
+        anim: null, stab: "✗ 不稳定：4→4*, 19→19*", stabCls: "bad",
+        note: "终态：4 在 4* 前、19 在 19* 前 → 相同元素位置改变（不稳定）"
+      },
+      b: {
+        order: ["c6","c4s","c4","c10","c19s","c13","c19"], pivotId: "c10", range: [0, 2], settled: ["c10"],
+        ptrs: [{ key: "i", label: "i", slot: 2, cls: "" }, { key: "j", label: "j", slot: 6, cls: "p-j" }],
+        anim: {
+          type: "shiftInsert", movedId: "c10", fromSlot: 6, toSlot: 3,
+          shiftRange: [3, 5], shiftedIds: ["c19s","c13","c19"],
+          arcs: [{ from: 6, to: 3, color: "#2563eb", label: "主元 10 落位 [4]，[19*,13,19] 右移 +1", transient: true }]
+        },
+        stab: "✓ 保序：4*→4, 19*→19", stabCls: "ok",
+        note: "终态：主元 10 插入 [4]，4* 在 4 前、19* 在 19 前（保序但移动开销高）"
+      }
     }
+  ];
 
-    let svg = `<svg viewBox="0 0 980 286">`;
-    svg += drawTrack(8, "双向交替交换（不稳定）", "var(--rose)", st.a, qsIdx === 6, true);
-    svg += drawTrack(148, "同向指针平移插入（保序、移动开销高）", "var(--green)", st.b, qsIdx === 6, false);
+  function buildQSSideSvg(st) {
+    const act = new Set(st.treeActive || []);
+    const done = new Set(st.treeDone || []);
+    const nodes = [
+      { id: "1-7", x: 180, y: 48,  lbl: "QS(1,7)", sub: "x=10 → m=4" },
+      { id: "1-3", x: 90,  y: 100, lbl: "QS(1,3)", sub: "x=4 → m=2" },
+      { id: "5-7", x: 266, y: 100, lbl: "QS(5,7)", sub: "x=13 → m=5" },
+      { id: "1-1", x: 46,  y: 152, lbl: "QS(1,1)", sub: "p=r 基例" },
+      { id: "3-3", x: 130, y: 152, lbl: "QS(3,3)", sub: "p=r 基例" },
+      { id: "5-4", x: 212, y: 152, lbl: "QS(5,4)", sub: "p>r 空" },
+      { id: "6-7", x: 300, y: 152, lbl: "QS(6,7)", sub: "x=19 → m=7" },
+      { id: "6-6", x: 256, y: 204, lbl: "QS(6,6)", sub: "p=r 基例" },
+      { id: "8-7", x: 326, y: 204, lbl: "QS(8,7)", sub: "p>r 空" }
+    ];
+    const edges = [
+      ["1-7","1-3"], ["1-7","5-7"], ["1-3","1-1"], ["1-3","3-3"],
+      ["5-7","5-4"], ["5-7","6-7"], ["6-7","6-6"], ["6-7","8-7"]
+    ];
+    const map = {};
+    nodes.forEach(n => { map[n.id] = n; });
 
-    // Right panel: complexity cases bar chart
-    svg += `<rect x="650" y="8" width="320" height="268" rx="11" fill="var(--alt)" stroke="var(--border)"/>
-      <text x="668" y="34" font-size="14" font-weight="800" fill="var(--text)">不同划分情形的复杂度对比</text>
-      <text x="668" y="55" font-size="12" fill="var(--muted)">比例 α 为常数即可保 Θ(n log n)</text>`;
+    let svg = `<svg viewBox="0 0 368 344">
+      <rect x="4" y="4" width="360" height="226" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+      <text x="16" y="22" font-size="12.2" font-weight="800" fill="var(--text)">实时递归调用树（排除已归位主元 m）</text>`;
+
+    edges.forEach(([u, v]) => {
+      const a = map[u], b = map[v];
+      const activeE = act.has(v) || done.has(v);
+      svg += `<line x1="${a.x}" y1="${a.y + 16}" x2="${b.x}" y2="${b.y - 16}" stroke="${activeE ? "var(--primary)" : "var(--border-strong)"}" stroke-width="${activeE ? 2 : 1.3}"/>`;
+    });
+
+    nodes.forEach(n => {
+      const isA = act.has(n.id), isD = done.has(n.id);
+      const w = n.id === "1-7" ? 94 : (n.id === "6-6" || n.id === "8-7" ? 64 : 74), h = 32;
+      const fill = isA ? "var(--primary-soft)" : (isD ? "var(--green-soft)" : "var(--alt)");
+      const bd = isA ? "var(--primary)" : (isD ? "var(--green)" : "var(--border-strong)");
+      const tc = isA ? "var(--primary)" : (isD ? "var(--green)" : "var(--muted)");
+      svg += `<rect x="${n.x - w / 2}" y="${n.y - h / 2}" width="${w}" height="${h}" rx="7" fill="${fill}" stroke="${bd}" stroke-width="${isA ? 2.2 : 1.4}"/>
+        <text x="${n.x}" y="${n.y - 1}" text-anchor="middle" font-size="10.2" font-weight="800" fill="${tc}">${n.lbl}${isD && !isA ? " ✓" : ""}</text>
+        <text x="${n.x}" y="${n.y + 11.5}" text-anchor="middle" font-size="8.8" font-weight="600" fill="var(--muted)">${n.sub}</text>`;
+    });
+
+    svg += `<rect x="4" y="238" width="360" height="102" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+      <text x="16" y="257" font-size="12" font-weight="800" fill="var(--text)">划分均衡度与复杂度速览</text>`;
+    const bars = [
+      { lbl: "对半分 / 比例 α:(1−α)", res: "Θ(n log n)", w: 112, col: "var(--green)", bg: "var(--green-soft)" },
+      { lbl: "随机主元期望 E[T(n)]", res: "Θ(n log n)", w: 122, col: "var(--primary)", bg: "var(--primary-soft)" },
+      { lbl: "常数划分 k:(n−k)", res: "Θ(n²)", w: 196, col: "var(--rose)", bg: "var(--rose-soft)" }
+    ];
+    bars.forEach((b, idx) => {
+      const y = 267 + idx * 22;
+      svg += `<text x="16" y="${y + 12}" font-size="10.8" font-weight="700" fill="var(--text-2)">${b.lbl}</text>
+        <rect x="154" y="${y + 1}" width="198" height="15" rx="4" fill="var(--alt)" stroke="var(--border)"/>
+        <rect x="154" y="${y + 1}" width="${Math.min(198, b.w)}" height="15" rx="4" fill="${b.bg}" stroke="${b.col}" stroke-width="1.2"/>
+        <text x="${154 + Math.min(198, b.w) - 5}" y="${y + 12}" text-anchor="end" font-size="10.2" font-weight="800" fill="${b.col}">${b.res}</text>`;
+    });
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function buildQSCmpBarsSvg() {
     const bars = [
       { name: "对半分 1:1", eq: "2T(n/2)+Θ(n)", res: "Θ(n log n)", w: 128, col: "var(--green)", bg: "var(--green-soft)" },
       { name: "按比例 α:(1-α)", eq: "如 1:99 仍对数深", res: "Θ(n log n)", w: 156, col: "var(--green)", bg: "var(--green-soft)" },
       { name: "随机主元期望", eq: "E[T(n)]=2cn(Hₙ-1)", res: "Θ(n log n)", w: 142, col: "var(--primary)", bg: "var(--primary-soft)" },
       { name: "常数划分 k:(n-k)", eq: "如已序选尾元 k=1", res: "Θ(n²)", w: 280, col: "var(--rose)", bg: "var(--rose-soft)" }
     ];
+    let s = `<svg viewBox="648 6 324 272">
+      <rect x="650" y="8" width="320" height="268" rx="11" fill="var(--alt)" stroke="var(--border)"/>
+      <text x="668" y="34" font-size="14" font-weight="800" fill="var(--text)">不同划分情形的复杂度对比</text>
+      <text x="668" y="55" font-size="12" fill="var(--muted)">比例 α 为常数即可保 Θ(n log n)</text>`;
     bars.forEach((b, idx) => {
       const y = 76 + idx * 49;
-      svg += `<text x="668" y="${y}" font-size="12.5" font-weight="700" fill="var(--text)">${b.name} <tspan fill="var(--muted)" font-weight="500" font-size="11.5">${b.eq}</tspan></text>
+      s += `<text x="668" y="${y}" font-size="12.5" font-weight="700" fill="var(--text)">${b.name} <tspan fill="var(--muted)" font-weight="500" font-size="11.5">${b.eq}</tspan></text>
         <rect x="668" y="${y + 7}" width="284" height="21" rx="5" fill="var(--surface)" stroke="var(--border)"/>
         <rect x="668" y="${y + 7}" width="${b.w}" height="21" rx="5" fill="${b.bg}" stroke="${b.col}" stroke-width="1.3"/>
         <text x="${668 + b.w - 6}" y="${y + 22}" text-anchor="end" font-size="11.8" font-weight="800" fill="${b.col}">${b.res}</text>`;
     });
-    svg += `</svg>`;
-    document.getElementById("qsSvgWrap").innerHTML = svg;
+    s += `</svg>`;
+    return s;
+  }
+
+  function setQSMode(m) {
+    if (typeof stopAllPlayers === "function") stopAllPlayers();
+    qsMode = m;
+    renderQS();
+  }
+
+  function renderQS() {
+    const bL = document.getElementById("qsModeLomuto");
+    const bC = document.getElementById("qsModeCompare");
+    if (bL) bL.classList.toggle("btn-primary", qsMode === "lomuto");
+    if (bC) bC.classList.toggle("btn-primary", qsMode === "compare");
+    const ctx = window.__mCtx || { animate: false, speed: 1 };
+    const wrap = document.getElementById("qsSvgWrap");
+
+    if (qsMode === "lomuto") {
+      if (__qsStageA) { __qsStageA.destroy(); __qsStageA = null; }
+      if (__qsStageB) { __qsStageB.destroy(); __qsStageB = null; }
+      const st = QS_STEPS[qsIdx];
+      document.getElementById("qsHeadline").textContent = st.title;
+      document.getElementById("qsCounter").textContent = `${qsIdx + 1} / ${QS_STEPS.length}`;
+      document.getElementById("qsPrev").disabled = qsIdx === 0;
+      document.getElementById("qsNext").disabled = qsIdx === QS_STEPS.length - 1;
+      if (window.__mSetFlowPhase) window.__mSetFlowPhase("pane-qs", st.phase);
+
+      if (!document.getElementById("qsArenaMain")) {
+        if (__qsStage) { __qsStage.destroy(); __qsStage = null; }
+        wrap.innerHTML = `<div class="m-stage-grid">
+          <div class="m-track-box t-blue">
+            <div class="m-track-hdr">
+              <span class="m-track-title" style="color:var(--primary)">标准 Lomuto 快速排序完整执行（A[1..7]）</span>
+              <span class="m-stab-pill info" id="qsStab"></span>
+            </div>
+            <div class="m-arena m-tall" id="qsArenaMain"></div>
+            <div class="m-note-bar" id="qsCodeLine" style="font-family:ui-monospace,Consolas,monospace;color:var(--primary);font-size:12.5px"></div>
+            <div class="m-note-bar" id="qsNote" style="margin-top:6px;border-color:var(--border);font-weight:600;color:var(--text-2)"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11.5px;color:var(--muted)">
+              <span><b style="color:var(--primary)">蓝框</b>：当前递归区间 [p..r] &amp; 主元 x</span>
+              <span><b style="color:var(--green)">✓</b>：已永久归位元素</span>
+              <span><b style="color:var(--amber)">4* / 4</b> 与 <b style="color:var(--rose)">19* / 19</b>：同值追踪稳定性</span>
+            </div>
+          </div>
+          <div class="m-side-panel" id="qsSideTree"></div>
+        </div>`;
+        __qsStage = new window.__PhysicalTrackStage(document.getElementById("qsArenaMain"), __QS_ITEMS, { startIdx: 1, baseY: 96, cardH: 44, leftMargin: 44 });
+        __qsLastIdx = qsIdx;
+      }
+
+      const doAnim = !!(ctx.animate && qsIdx === __qsLastIdx + 1);
+      const prevSt = QS_STEPS[Math.max(0, __qsLastIdx)];
+      __qsStage.render(st, prevSt, doAnim, ctx.speed || 1);
+      __qsLastIdx = qsIdx;
+
+      const stabEl = document.getElementById("qsStab");
+      stabEl.textContent = st.stab;
+      stabEl.className = "m-stab-pill " + st.stabCls;
+      document.getElementById("qsCodeLine").textContent = "▶ " + st.code;
+      document.getElementById("qsNote").textContent = st.note;
+      window.__mountSvgMotion("qsSideTree", buildQSSideSvg(st), { flip: "none" });
+      return;
+    }
+
+    // Mode 2: Dual-Track Stability Comparison
+    if (__qsStage) { __qsStage.destroy(); __qsStage = null; }
+    const st = QS_CMP_STEPS[qsCmpIdx];
+    document.getElementById("qsHeadline").textContent = st.title;
+    document.getElementById("qsCounter").textContent = `${qsCmpIdx + 1} / ${QS_CMP_STEPS.length}`;
+    document.getElementById("qsPrev").disabled = qsCmpIdx === 0;
+    document.getElementById("qsNext").disabled = qsCmpIdx === QS_CMP_STEPS.length - 1;
+    // All 7 comparison steps are strictly inside Phase 2 (选主元并划分)
+    if (window.__mSetFlowPhase) window.__mSetFlowPhase("pane-qs", 1);
+
+    if (!document.getElementById("qsArenaA")) {
+      if (__qsStageA) { __qsStageA.destroy(); __qsStageA = null; }
+      if (__qsStageB) { __qsStageB.destroy(); __qsStageB = null; }
+      wrap.innerHTML = `<div class="m-stage-grid">
+        <div class="m-dual-col">
+          <div class="m-track-box t-rose">
+            <div class="m-track-hdr">
+              <span class="m-track-title" style="color:var(--rose)">上轨：双向交替交换（不稳定 · Θ(n)）</span>
+              <span class="m-stab-pill info" id="qsStabA"></span>
+            </div>
+            <div class="m-arena m-compact" id="qsArenaA"></div>
+            <div class="m-track-foot"><span class="m-track-note" id="qsNoteA"></span></div>
+          </div>
+          <div class="m-track-box t-green">
+            <div class="m-track-hdr">
+              <span class="m-track-title" style="color:var(--green)">下轨：同向指针平移插入（保序 · O(n²) 教学反例）</span>
+              <span class="m-stab-pill ok" id="qsStabB"></span>
+            </div>
+            <div class="m-arena m-compact" id="qsArenaB"></div>
+            <div class="m-track-foot"><span class="m-track-note" id="qsNoteB"></span></div>
+          </div>
+        </div>
+        <div class="m-side-panel">${buildQSCmpBarsSvg()}</div>
+      </div>`;
+      __qsStageA = new window.__PhysicalTrackStage(document.getElementById("qsArenaA"), __QS_ITEMS, { startIdx: 1, baseY: 74, cardH: 38, leftMargin: 32 });
+      __qsStageB = new window.__PhysicalTrackStage(document.getElementById("qsArenaB"), __QS_ITEMS, { startIdx: 1, baseY: 74, cardH: 38, leftMargin: 32 });
+      __qsCmpLastIdx = qsCmpIdx;
+    }
+
+    const doAnim = !!(ctx.animate && qsCmpIdx === __qsCmpLastIdx + 1);
+    const prevCmp = QS_CMP_STEPS[Math.max(0, __qsCmpLastIdx)];
+    __qsStageA.render(st.a, prevCmp.a, doAnim, ctx.speed || 1);
+    __qsStageB.render(st.b, prevCmp.b, doAnim, ctx.speed || 1);
+    __qsCmpLastIdx = qsCmpIdx;
+
+    document.getElementById("qsNoteA").textContent = st.a.note;
+    document.getElementById("qsNoteB").textContent = st.b.note;
+    const sA = document.getElementById("qsStabA");
+    sA.textContent = st.a.stab; sA.className = "m-stab-pill " + st.a.stabCls;
+    const sB = document.getElementById("qsStabB");
+    sB.textContent = st.b.stab; sB.className = "m-stab-pill " + st.b.stabCls;
   }
 
   bindPlayerControls({
@@ -2603,11 +3920,13 @@ ClosestPairDivide(X, Y_S):
     playBtn: document.getElementById("qsPlay"),
     speedSel: document.getElementById("qsSpeed"),
     resetBtn: document.getElementById("qsReset"),
-    getIdx: () => qsIdx,
-    setIdx: v => { qsIdx = v; },
-    getLen: () => QS_STEPS.length,
+    getIdx: () => qsMode === "lomuto" ? qsIdx : qsCmpIdx,
+    setIdx: v => { if (qsMode === "lomuto") qsIdx = v; else qsCmpIdx = v; },
+    getLen: () => qsMode === "lomuto" ? QS_STEPS.length : QS_CMP_STEPS.length,
     render: renderQS
   });
+  document.getElementById("qsModeLomuto").addEventListener("click", () => setQSMode("lomuto"));
+  document.getElementById("qsModeCompare").addEventListener("click", () => setQSMode("compare"));
 
   /* ==================== 3. 最大子数组三路分治播放器 (9 步) ==================== */
   const MSA_ARR = [6, -9, 7, -2, 9, -5];
@@ -3055,7 +4374,7 @@ ClosestPairDivide(X, Y_S):
       }
     }
     svg += `</svg>`;
-    document.getElementById("bfSvgWrap").innerHTML = svg;
+    window.__mountSvgMotion("bfSvgWrap", svg, {flip:"none"});
   }
 
   function renderBFMatrix() {

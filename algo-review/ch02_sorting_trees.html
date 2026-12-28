@@ -1154,6 +1154,207 @@ sub { bottom: -0.22em; }
 .tp-anim-dash { stroke-dasharray: 7 5; animation: tpDash 1.3s linear infinite; }
 
 /* === V4_UPGRADE_CSS_END === */
+
+/* === MOTION_V7_CSS_START === */
+.algo-flow ol > li {
+  transition: background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+.algo-flow ol > li.m-flow-step {
+  background: var(--primary-soft) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+/* Physical Multi-Stage Card Arena */
+.m-stage-grid {
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1.82fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.m-stage-grid *, .m-track-box, .m-track-box * { box-sizing: border-box; }
+.m-sh-stack { width: 100%; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; }
+.m-sh-lower { width: 100%; }
+.m-sh-lower svg { width: 100%; height: auto; display: block; }
+.m-hist-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.m-hist-chip {
+  font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+}
+.m-hist-chip.done { color: var(--text-2); border-color: var(--green-bd); background: var(--green-soft); }
+.m-hist-chip.cur { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+.m-note-bar {
+  margin-top: 6px; padding: 6px 10px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--primary-bd);
+  font-size: 12.5px; font-weight: 700; color: var(--text);
+}
+@media (max-width: 980px) { .m-stage-grid { grid-template-columns: 1fr; } }
+.m-dual-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.m-track-box {
+  background: var(--alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px 9px;
+  position: relative;
+}
+.m-track-box.t-rose { border-top: 3px solid var(--rose); }
+.m-track-box.t-green { border-top: 3px solid var(--green); }
+.m-track-box.t-blue { border-top: 3px solid var(--primary); }
+.m-track-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-bottom: 2px;
+}
+.m-track-title { font-size: 13px; font-weight: 800; }
+.m-track-note { font-size: 11.8px; font-weight: 600; color: var(--muted); }
+.m-track-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-top: 2px; font-size: 11.8px;
+}
+.m-stab-pill { padding: 2px 9px; border-radius: 6px; font-weight: 700; font-size: 11.5px; }
+.m-stab-pill.ok { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-bd); }
+.m-stab-pill.bad { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-bd); }
+.m-stab-pill.info { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-bd); }
+
+.m-arena {
+  position: relative; width: 100%; height: 170px;
+  user-select: none; overflow: visible;
+}
+.m-arena.m-compact { height: 152px; }
+.m-arena.m-tall { height: 184px; }
+.m-range-box {
+  position: absolute; height: 52px; border-radius: 10px;
+  background: rgba(37, 99, 235, 0.06);
+  border: 1.5px solid rgba(37, 99, 235, 0.25);
+  transition: left calc(0.28s / var(--m-spd, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+              width calc(0.28s / var(--m-spd, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease;
+  pointer-events: none; z-index: 1; opacity: 0;
+}
+.m-range-box.visible { opacity: 1; }
+.m-shift-box {
+  position: absolute; height: 50px; border-radius: 10px;
+  background: rgba(5, 150, 105, 0.10);
+  border: 2px dashed var(--green);
+  transition: left calc(0.24s / var(--m-spd, 1)) ease, width calc(0.24s / var(--m-spd, 1)) ease, opacity 0.18s ease;
+  pointer-events: none; z-index: 2; opacity: 0;
+}
+.m-shift-box.visible { opacity: 1; }
+.m-shift-badge {
+  position: absolute; bottom: -36px; left: 50%; transform: translateX(-50%);
+  background: var(--green); color: #ffffff;
+  font-size: 10.2px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+  white-space: nowrap; box-shadow: 0 2px 5px rgba(5, 150, 105, 0.25);
+}
+.m-slot {
+  position: absolute; border-radius: 9px;
+  border: 1.5px dashed var(--border-strong);
+  background: var(--surface); opacity: 0.72;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  z-index: 2;
+}
+.m-slot.is-hole {
+  border: 2px dashed var(--rose);
+  background: var(--rose-soft); opacity: 1;
+  animation: mPulseHole 1.05s infinite ease-in-out;
+}
+@keyframes mPulseHole {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.26); }
+  50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+}
+.m-slot-hole-txt {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; color: var(--rose); opacity: 0; transition: opacity 0.16s;
+}
+.m-slot.is-hole .m-slot-hole-txt { opacity: 1; }
+.m-slot-idx {
+  position: absolute; bottom: -18px; left: 0; right: 0; text-align: center;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+}
+[data-theme="dark"] .m-slot-idx { color: var(--text-2); }
+.m-card {
+  position: absolute; top: 0; left: 0;
+  border-radius: 9px; border: 1.8px solid var(--border-strong);
+  background: var(--surface); color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 15.5px;
+  font-family: ui-monospace, Consolas, monospace;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.08);
+  will-change: transform; z-index: 10;
+  transition: transform calc(0.28s / var(--m-spd, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease, box-shadow 0.2s ease,
+              border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.m-card.instant { transition: none !important; }
+.m-card.grp-amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+.m-card.grp-rose  { background: var(--rose-soft);  border-color: var(--rose);  color: var(--rose); }
+.m-card.grp-blue  { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.m-card.grp-green { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.m-card.grp-purple{ background: var(--purple-soft); border-color: var(--purple); color: var(--purple); }
+.m-card.is-pivot  { background: var(--primary-soft) !important; border-color: var(--primary) !important; color: var(--primary) !important; box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.18); }
+.m-card.is-lifted { z-index: 32; box-shadow: 0 12px 26px rgba(37, 99, 235, 0.26); }
+.m-card.is-comparing { z-index: 20; box-shadow: 0 0 0 3.5px rgba(217, 119, 6, 0.42); }
+.m-card.is-shifting { z-index: 16; box-shadow: 0 0 0 2.5px rgba(5, 150, 105, 0.36); }
+.m-card.is-dim { opacity: 0.36; }
+.m-card.is-settled::after {
+  content: "✓"; position: absolute; top: -7px; right: -6px;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: var(--green); color: #ffffff;
+  font-size: 10px; font-weight: 800; font-family: sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+.m-ptr {
+  position: absolute; top: 0; left: 0;
+  display: flex; flex-direction: column; align-items: center;
+  font-size: 11px; font-weight: 800; z-index: 26; pointer-events: none; white-space: nowrap;
+  transition: transform calc(0.26s / var(--m-spd, 1)) cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+.m-ptr.instant { transition: none !important; }
+.m-ptr-pill {
+  padding: 1.5px 6px; border-radius: 5px; line-height: 1.25; color: #ffffff;
+  background: var(--primary); box-shadow: 0 2px 5px rgba(15, 23, 42, 0.15);
+}
+.m-ptr.p-j .m-ptr-pill { background: var(--purple); }
+.m-ptr.p-ij .m-ptr-pill { background: linear-gradient(90deg, var(--primary), var(--purple)); }
+.m-ptr.p-k .m-ptr-pill { background: var(--rose); }
+.m-ptr.p-g .m-ptr-pill { background: var(--green); }
+.m-ptr-arr { font-size: 9.5px; line-height: 1; margin-top: 1px; color: var(--primary); }
+.m-ptr.p-j .m-ptr-arr { color: var(--purple); }
+.m-ptr.p-k .m-ptr-arr { color: var(--rose); }
+.m-ptr.p-g .m-ptr-arr { color: var(--green); }
+
+.m-motion-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 22; overflow: visible;
+}
+.m-arc-path {
+  fill: none; stroke-width: 2.3; stroke-linecap: round;
+  stroke-dasharray: 7 4;
+  animation: mDashFlow calc(0.68s / var(--m-spd, 1)) linear infinite;
+}
+/* Preserve each SVG element's own stroke-dasharray (e.g. dash-dot 7,3,2,3 on DFS back edges) */
+.m-dash-flow {
+  animation: mDashFlow calc(0.76s / var(--m-spd, 1)) linear infinite;
+}
+@keyframes mDashFlow { to { stroke-dashoffset: -24; } }
+
+.m-side-panel {
+  background: var(--alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+}
+.m-side-panel svg { width: 100%; height: auto; display: block; }
+.m-submode-bar {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;
+}
+/* === MOTION_V7_CSS_END === */
+
 </style>
 </head>
 <body>
@@ -2407,6 +2608,687 @@ for c ← 0 to 9 do
     updatePlayBtn();
     return ctrl;
   }
+/* === MOTION_V7_JS_START === */
+(function() {
+  window.__mCtx = { animate: false, prevIdx: 0, curIdx: 0, len: 1, speed: 1, paneEl: null };
+
+  function calcSpeedScale(speedSel) {
+    let raw = NaN;
+    if (speedSel) raw = parseFloat(speedSel.value);
+    if ((!raw || isNaN(raw)) && typeof globalSpeedMs === "number") raw = globalSpeedMs;
+    if (!raw || isNaN(raw)) return 1;
+    if (raw > 20) return Math.max(0.45, Math.min(2.4, 1400 / raw));
+    return Math.max(0.45, Math.min(2.4, raw));
+  }
+
+  // Explicit true-phase highlighting ONLY when a renderer specifies an accurate algorithmic phase
+  window.__mSetFlowPhase = function(paneId, phaseIdx) {
+    const pane = typeof paneId === "string" ? document.getElementById(paneId) : paneId;
+    if (!pane) return;
+    const items = pane.querySelectorAll(".algo-flow ol > li");
+    items.forEach((li, i) => li.classList.toggle("m-flow-step", i === phaseIdx));
+  };
+
+  if (typeof bindPlayerControls === "function" && !bindPlayerControls.__mWrapped) {
+    const _origBPC = bindPlayerControls;
+    bindPlayerControls = function(cfg) {
+      const origSetIdx = cfg.setIdx;
+      const origRender = cfg.render;
+      let pendingAnim = false;
+      let pendingPrev = 0;
+      const wrappedCfg = Object.assign({}, cfg, {
+        setIdx: function(nextVal) {
+          const prevVal = cfg.getIdx ? cfg.getIdx() : 0;
+          pendingPrev = prevVal;
+          pendingAnim = (nextVal === prevVal + 1);
+          return origSetIdx.apply(this, arguments);
+        },
+        render: function() {
+          const cur = cfg.getIdx ? cfg.getIdx() : 0;
+          const len = cfg.getLen ? cfg.getLen() : 1;
+          const spd = calcSpeedScale(cfg.speedSel);
+          window.__mCtx = {
+            animate: pendingAnim,
+            prevIdx: pendingPrev,
+            curIdx: cur,
+            len: len,
+            speed: spd,
+            paneEl: cfg.paneEl || null
+          };
+          pendingAnim = false;
+          try {
+            return origRender.apply(this, arguments);
+          } finally {
+            window.__mCtx.animate = false;
+          }
+        }
+      });
+      return _origBPC(wrappedCfg);
+    };
+    bindPlayerControls.__mWrapped = true;
+  }
+
+  // ---- Physical Multi-Stage Card Choreography Stage ----
+  function PhysicalTrackStage(arenaEl, items, opts) {
+    this.arena = arenaEl;
+    this.items = items || [];
+    this.opts = opts || {};
+    this.timers = [];
+    this.token = 0;
+    this.uid = "pt_" + Math.random().toString(36).slice(2, 7);
+    this.lastStep = null;
+
+    arenaEl.innerHTML =
+      '<div class="m-range-box"></div>'
+      + '<div class="m-shift-box"><div class="m-shift-badge">整体右移 → +1</div></div>'
+      + '<svg class="m-motion-svg"></svg>'
+      + '<div class="m-slots"></div>'
+      + '<div class="m-cards"></div>'
+      + '<div class="m-ptrs"></div>';
+    this.rangeBox = arenaEl.querySelector(".m-range-box");
+    this.shiftBox = arenaEl.querySelector(".m-shift-box");
+    this.svg = arenaEl.querySelector(".m-motion-svg");
+    this.slotsLayer = arenaEl.querySelector(".m-slots");
+    this.cardsLayer = arenaEl.querySelector(".m-cards");
+    this.ptrsLayer = arenaEl.querySelector(".m-ptrs");
+
+    this.slotEls = [];
+    this.cardEls = {};
+    this.ptrEls = {};
+    const startIdx = this.opts.startIdx !== undefined ? this.opts.startIdx : 1;
+    for (let i = 0; i < this.items.length; i++) {
+      const sl = document.createElement("div");
+      sl.className = "m-slot";
+      sl.innerHTML = '<div class="m-slot-hole-txt">空位</div><div class="m-slot-idx">[' + (i + startIdx) + ']</div>';
+      this.slotsLayer.appendChild(sl);
+      this.slotEls.push(sl);
+    }
+    this.items.forEach(it => {
+      const c = document.createElement("div");
+      c.className = "m-card " + (it.group || "");
+      c.textContent = it.label;
+      this.cardsLayer.appendChild(c);
+      this.cardEls[it.id] = c;
+    });
+    if (window.ResizeObserver) {
+      const self = this;
+      this._lastW = arenaEl.clientWidth || 0;
+      this.ro = new ResizeObserver(() => {
+        const cw = self.arena.clientWidth;
+        if (self.lastStep && cw > 60 && Math.abs(cw - self._lastW) > 2) {
+          self._lastW = cw;
+          self.render(self.lastStep, null, false, 1);
+        }
+      });
+      this.ro.observe(arenaEl);
+    }
+  }
+  PhysicalTrackStage.prototype.destroy = function() {
+    this.clearTimers();
+    if (this.ro) { try { this.ro.disconnect(); } catch (e) {} this.ro = null; }
+  };
+  PhysicalTrackStage.prototype.clearTimers = function() {
+    this.token++;
+    this.timers.forEach(t => clearTimeout(t));
+    this.timers = [];
+  };
+  PhysicalTrackStage.prototype.geom = function() {
+    const w = this.arena.clientWidth || 580;
+    const n = this.items.length || 1;
+    const gap = n >= 8 ? 8 : 11;
+    const maxW = n >= 8 ? 54 : 66;
+    const sidePad = this.opts.leftMargin || 44;
+    const cardW = Math.max(36, Math.min(maxW, Math.floor((w - sidePad * 2 - (n - 1) * gap) / n)));
+    const cardH = this.opts.cardH || 42;
+    const totalW = n * cardW + (n - 1) * gap;
+    const startX = Math.max(sidePad, Math.floor((w - totalW) / 2));
+    const baseY = this.opts.baseY || 88;
+    const ptrY = baseY - 31;
+    return { w, n, cardW, cardH, gap, startX, baseY, ptrY };
+  };
+  PhysicalTrackStage.prototype.slotX = function(slot, g) {
+    return g.startX + slot * (g.cardW + g.gap);
+  };
+  PhysicalTrackStage.prototype.layout = function(g) {
+    this.slotEls.forEach((sl, idx) => {
+      sl.style.left = this.slotX(idx, g) + "px";
+      sl.style.top = g.baseY + "px";
+      sl.style.width = g.cardW + "px";
+      sl.style.height = g.cardH + "px";
+    });
+    Object.values(this.cardEls).forEach(el => {
+      el.style.width = g.cardW + "px";
+      el.style.height = g.cardH + "px";
+      el.style.fontSize = (g.cardW <= 48 ? 14 : 16) + "px";
+    });
+  };
+  PhysicalTrackStage.prototype.placeCard = function(id, x, y, instant) {
+    const el = this.cardEls[id];
+    if (!el) return;
+    if (instant) el.classList.add("instant");
+    else el.classList.remove("instant");
+    el.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+    if (instant) { el.getBoundingClientRect(); el.classList.remove("instant"); }
+  };
+  PhysicalTrackStage.prototype.drawArcs = function(arcs, g, opts) {
+    opts = opts || {};
+    if (!arcs || !arcs.length) { this.svg.innerHTML = ""; return; }
+    let defs = "<defs>", paths = "";
+    arcs.forEach((a, i) => {
+      const hideLine = !!(opts.settled && a.transient);
+      const col = a.color || "#2563eb";
+      const mid = this.uid + "_a" + i;
+      const x1 = this.slotX(a.from, g) + g.cardW / 2;
+      const x2 = this.slotX(a.to, g) + g.cardW / 2;
+      const mx = (x1 + x2) / 2;
+      // Place arc strictly in the clear corridor ABOVE pointers (y = 22..ptrY-7), NEVER touching pointer pills or ▼ triangles!
+      const yBase = a.below ? (g.baseY + g.cardH + 22) : Math.max(30, g.ptrY - 7);
+      const cy = a.below ? (yBase + 20) : Math.max(21, yBase - Math.min(24, 14 + Math.abs(a.to - a.from) * 2.5));
+      if (!hideLine) {
+        defs += '<marker id="' + mid + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="' + col + '"/></marker>';
+        const mkStart = a.bidirectional ? (' marker-start="url(#' + mid + ')"') : "";
+        paths += '<path class="m-arc-path" d="M ' + x1 + " " + yBase + " Q " + mx + " " + cy + " " + x2 + " " + yBase + '" stroke="' + col + '"' + mkStart + ' marker-end="url(#' + mid + ')"/>';
+      }
+      if (a.label) {
+        const ly = a.below ? (yBase + 22) : 10;
+        const bw = Math.min(g.w - 16, a.label.length * 9 + 18);
+        const bx = Math.max(6, Math.min(g.w - bw - 6, mx - bw / 2));
+        paths += '<rect x="' + bx + '" y="' + (ly - 9) + '" width="' + bw + '" height="18" rx="5" fill="' + col + '" fill-opacity="0.94"/>';
+        paths += '<text x="' + (bx + bw / 2) + '" y="' + (ly + 3.5) + '" text-anchor="middle" fill="#ffffff" font-size="10.8" font-weight="700">' + a.label + '</text>';
+      }
+    });
+    defs += "</defs>";
+    this.svg.innerHTML = defs + paths;
+  };
+  PhysicalTrackStage.prototype.updatePtrs = function(ptrs, g, instant) {
+    const used = new Set();
+    const ptrY = g.ptrY;
+    (ptrs || []).forEach(p => {
+      used.add(p.key);
+      let el = this.ptrEls[p.key];
+      if (!el) {
+        el = document.createElement("div");
+        el.className = "m-ptr " + (p.cls || "");
+        el.innerHTML = '<div class="m-ptr-pill"></div><div class="m-ptr-arr">▼</div>';
+        this.ptrsLayer.appendChild(el);
+        this.ptrEls[p.key] = el;
+      }
+      el.className = "m-ptr " + (p.cls || "") + (instant ? " instant" : "");
+      el.querySelector(".m-ptr-pill").textContent = p.label;
+      const cx = p.slot < 0 ? Math.max(18, g.startX - 24) : (this.slotX(p.slot, g) + g.cardW / 2 + (p.dx || 0));
+      el.style.transform = "translate3d(" + cx + "px," + ptrY + "px,0) translateX(-50%)";
+      el.style.opacity = "1";
+      if (instant) { el.getBoundingClientRect(); el.classList.remove("instant"); }
+    });
+    Object.keys(this.ptrEls).forEach(k => { if (!used.has(k)) this.ptrEls[k].style.opacity = "0"; });
+  };
+  PhysicalTrackStage.prototype.render = function(step, prevStep, animate, spd) {
+    this.clearTimers();
+    this.lastStep = step;
+    const speed = spd || 1;
+    this.arena.style.setProperty("--m-spd", String(speed));
+    const token = this.token;
+    const g = this.geom();
+    this.layout(g);
+
+    if (step.range) {
+      const [p, r] = step.range;
+      this.rangeBox.style.left = (this.slotX(p, g) - 6) + "px";
+      this.rangeBox.style.top = (g.baseY - 5) + "px";
+      this.rangeBox.style.height = (g.cardH + 10) + "px";
+      this.rangeBox.style.width = ((r - p + 1) * g.cardW + (r - p) * g.gap + 12) + "px";
+      this.rangeBox.classList.add("visible");
+    } else {
+      this.rangeBox.classList.remove("visible");
+    }
+    this.shiftBox.classList.remove("visible");
+    this.slotEls.forEach((sl, idx) => sl.classList.toggle("is-hole", step.hole === idx));
+
+    const order = step.order || [];
+    const posMap = {};
+    order.forEach((id, sl) => { posMap[id] = sl; });
+    const prevPosMap = {};
+    if (prevStep && prevStep.order) prevStep.order.forEach((id, sl) => { prevPosMap[id] = sl; });
+
+    const settledSet = new Set(step.settled || []);
+    const cmpSet = new Set(step.comparing || []);
+    const dimSet = new Set(step.dimmed || []);
+    this.items.forEach(it => {
+      const el = this.cardEls[it.id];
+      const slot = posMap[it.id];
+      const grp = (step.groups && step.groups[slot]) !== undefined ? step.groups[slot] : (it.group || "");
+      el.className = "m-card" + (grp ? " " + grp : "")
+        + (step.pivotId === it.id ? " is-pivot" : "")
+        + (settledSet.has(it.id) ? " is-settled" : "")
+        + (cmpSet.has(it.id) ? " is-comparing" : "")
+        + (dimSet.has(it.id) ? " is-dim" : "");
+    });
+
+    const anim = step.anim || null;
+    const allArcs = step.arcs || (anim && anim.arcs) || null;
+    const startPtrs = (animate && anim && anim.startPtrs) ? anim.startPtrs : step.ptrs;
+    this.updatePtrs(startPtrs, g, !animate);
+
+    if (!animate || !prevStep || !anim) {
+      this.drawArcs(allArcs, g, { settled: true });
+      order.forEach((id, sl) => this.placeCard(id, this.slotX(sl, g), g.baseY, !animate));
+      if (anim && anim.type === "shiftInsert" && anim.shiftRange) {
+        const [s1, s2] = anim.shiftRange;
+        this.shiftBox.style.left = (this.slotX(s1 + 1, g) - 5) + "px";
+        this.shiftBox.style.top = (g.baseY - 4) + "px";
+        this.shiftBox.style.height = (g.cardH + 8) + "px";
+        this.shiftBox.style.width = ((s2 - s1 + 1) * g.cardW + (s2 - s1) * g.gap + 10) + "px";
+        this.shiftBox.classList.add("visible");
+      }
+      return;
+    }
+
+    this.drawArcs(allArcs, g, { settled: false });
+    const tScale = 1 / speed;
+    order.forEach(id => {
+      const ps = prevPosMap[id] !== undefined ? prevPosMap[id] : posMap[id];
+      this.placeCard(id, this.slotX(ps, g), g.baseY, true);
+    });
+
+    if (anim.type === "shiftInsert") {
+      const movedEl = this.cardEls[anim.movedId];
+      const fromX = this.slotX(anim.fromSlot, g);
+      const toX = this.slotX(anim.toSlot, g);
+      const liftY = Math.max(24, g.baseY - 34);
+      if (anim.shiftRange) {
+        const [s1, s2] = anim.shiftRange;
+        this.shiftBox.style.transition = "none";
+        this.shiftBox.style.left = (this.slotX(s1, g) - 5) + "px";
+        this.shiftBox.style.top = (g.baseY - 4) + "px";
+        this.shiftBox.style.height = (g.cardH + 8) + "px";
+        this.shiftBox.style.width = ((s2 - s1 + 1) * g.cardW + (s2 - s1) * g.gap + 10) + "px";
+        this.shiftBox.getBoundingClientRect();
+        this.shiftBox.style.transition = "";
+      }
+      if (this.slotEls[anim.fromSlot]) this.slotEls[anim.fromSlot].classList.add("is-hole");
+      if (movedEl) movedEl.classList.add("is-lifted");
+      this.placeCard(anim.movedId, fromX, liftY, false);
+
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        if (anim.shiftRange) {
+          this.shiftBox.classList.add("visible");
+          this.shiftBox.style.left = (this.slotX(anim.shiftRange[0] + 1, g) - 5) + "px";
+        }
+        (anim.shiftedIds || []).forEach(sid => {
+          if (this.cardEls[sid]) this.cardEls[sid].classList.add("is-shifting");
+          this.placeCard(sid, this.slotX(posMap[sid], g), g.baseY, false);
+        });
+        this.placeCard(anim.movedId, toX, liftY, false);
+      }, Math.round(170 * tScale)));
+
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        this.placeCard(anim.movedId, toX, g.baseY, false);
+        if (this.slotEls[anim.fromSlot]) this.slotEls[anim.fromSlot].classList.remove("is-hole");
+        if (anim.startPtrs) this.updatePtrs(step.ptrs, g, false);
+        this.timers.push(setTimeout(() => {
+          if (this.token !== token) return;
+          if (movedEl) movedEl.classList.remove("is-lifted");
+          (anim.shiftedIds || []).forEach(sid => {
+            if (this.cardEls[sid]) this.cardEls[sid].classList.remove("is-shifting");
+          });
+          this.drawArcs(allArcs, g, { settled: true });
+        }, Math.round(200 * tScale)));
+      }, Math.round(410 * tScale)));
+
+    } else if (anim.type === "swap") {
+      const pairs = anim.pairs || [];
+      pairs.forEach(([idA, idB]) => {
+        const pA = prevPosMap[idA], pB = prevPosMap[idB];
+        if (this.cardEls[idA]) this.cardEls[idA].classList.add("is-lifted");
+        if (this.cardEls[idB]) this.cardEls[idB].classList.add("is-lifted");
+        this.placeCard(idA, this.slotX(pA, g), Math.max(24, g.baseY - 26), false);
+        this.placeCard(idB, this.slotX(pB, g), g.baseY + 16, false);
+      });
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        pairs.forEach(([idA, idB]) => {
+          this.placeCard(idA, this.slotX(posMap[idA], g), Math.max(24, g.baseY - 26), false);
+          this.placeCard(idB, this.slotX(posMap[idB], g), g.baseY + 16, false);
+        });
+      }, Math.round(160 * tScale)));
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        order.forEach(id => this.placeCard(id, this.slotX(posMap[id], g), g.baseY, false));
+        if (anim.startPtrs) this.updatePtrs(step.ptrs, g, false);
+        this.timers.push(setTimeout(() => {
+          if (this.token !== token) return;
+          pairs.forEach(([idA, idB]) => {
+            if (this.cardEls[idA]) this.cardEls[idA].classList.remove("is-lifted");
+            if (this.cardEls[idB]) this.cardEls[idB].classList.remove("is-lifted");
+          });
+          this.drawArcs(allArcs, g, { settled: true });
+        }, Math.round(190 * tScale)));
+      }, Math.round(380 * tScale)));
+
+    } else if (anim.type === "permute") {
+      order.forEach(id => {
+        const p = prevPosMap[id], n = posMap[id];
+        if (p !== n) {
+          if (this.cardEls[id]) this.cardEls[id].classList.add("is-lifted");
+          this.placeCard(id, this.slotX(p, g), g.baseY + (n < p ? -26 : 16), false);
+        }
+      });
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        order.forEach(id => {
+          const p = prevPosMap[id], n = posMap[id];
+          const dy = n < p ? -26 : (n > p ? 16 : 0);
+          this.placeCard(id, this.slotX(n, g), g.baseY + dy, false);
+        });
+      }, Math.round(150 * tScale)));
+      this.timers.push(setTimeout(() => {
+        if (this.token !== token) return;
+        order.forEach(id => this.placeCard(id, this.slotX(posMap[id], g), g.baseY, false));
+        this.timers.push(setTimeout(() => {
+          if (this.token !== token) return;
+          order.forEach(id => { if (this.cardEls[id]) this.cardEls[id].classList.remove("is-lifted"); });
+          this.drawArcs(allArcs, g, { settled: true });
+        }, Math.round(190 * tScale)));
+      }, Math.round(370 * tScale)));
+    } else {
+      order.forEach((id, sl) => this.placeCard(id, this.slotX(sl, g), g.baseY, false));
+    }
+  };
+  window.__PhysicalTrackStage = PhysicalTrackStage;
+
+  // ---- Semantically Safe Differential WAAPI SVG Motion Engine ----
+  function isActiveColor(col) {
+    if (!col) return false;
+    const s = col.toLowerCase();
+    return s.includes("primary") || s.includes("green") || s.includes("amber") || s.includes("rose") || s.includes("purple")
+      || s.includes("#2563eb") || s.includes("#059669") || s.includes("#d97706") || s.includes("#e11d48") || s.includes("#7c3aed")
+      || s.includes("#3b82f6") || s.includes("#10b981") || s.includes("#f59e0b") || s.includes("#f43f5e") || s.includes("#60a5fa");
+  }
+  function isRoseColor(col) {
+    if (!col) return false;
+    const s = col.toLowerCase();
+    return s.includes("rose") || s.includes("#e11d48") || s.includes("#f43f5e") || s.includes("#be123c") || s.includes("#dc2626");
+  }
+
+  function snapshotSvg(svg) {
+    const texts = [];
+    svg.querySelectorAll("text").forEach(t => {
+      const x = parseFloat(t.getAttribute("x") || "0");
+      const y = parseFloat(t.getAttribute("y") || "0");
+      const txt = (t.textContent || "").trim();
+      texts.push({ x, y, txt });
+    });
+    function nearestText(cx, cy, maxD) {
+      let best = null, bd = maxD;
+      for (const t of texts) {
+        const d = Math.hypot(t.x - cx, t.y - cy);
+        if (d < bd && t.txt.length > 0 && t.txt.length <= 10) { bd = d; best = t; }
+      }
+      return best ? best.txt : "";
+    }
+    const circles = new Map();
+    svg.querySelectorAll("circle").forEach(c => {
+      const cx = Math.round(parseFloat(c.getAttribute("cx") || "0"));
+      const cy = Math.round(parseFloat(c.getAttribute("cy") || "0"));
+      const r = parseFloat(c.getAttribute("r") || "0");
+      if (r < 6 || r > 45) return;
+      circles.set(cx + "," + cy, { cx, cy, r, fill: c.getAttribute("fill") || "", stroke: c.getAttribute("stroke") || "" });
+    });
+    const rects = new Map();
+    const disks = [];
+    svg.querySelectorAll("rect").forEach(r => {
+      const x = Math.round(parseFloat(r.getAttribute("x") || "0"));
+      const y = Math.round(parseFloat(r.getAttribute("y") || "0"));
+      const w = Math.round(parseFloat(r.getAttribute("width") || "0"));
+      const h = Math.round(parseFloat(r.getAttribute("height") || "0"));
+      if (w < 12 || h < 10) return;
+      const fill = r.getAttribute("fill") || "";
+      const stroke = r.getAttribute("stroke") || "";
+      if (w < 240 && h < 140) {
+        const val = nearestText(x + w / 2, y + h / 2, Math.max(w, h) * 0.52);
+        rects.set(x + "," + y + "," + w + "," + h, { x, y, w, h, fill, stroke, val });
+        if (h === 27 && y >= 100 && w >= 48 && w <= 140 && /^盘\s*\d+$/.test(val)) {
+          disks.push({ x, y, w, h, fill, val });
+        }
+      }
+    });
+    const lines = new Map();
+    svg.querySelectorAll("line").forEach(l => {
+      const x1 = Math.round(parseFloat(l.getAttribute("x1") || "0"));
+      const y1 = Math.round(parseFloat(l.getAttribute("y1") || "0"));
+      const x2 = Math.round(parseFloat(l.getAttribute("x2") || "0"));
+      const y2 = Math.round(parseFloat(l.getAttribute("y2") || "0"));
+      lines.set(x1 + "," + y1 + "," + x2 + "," + y2, { stroke: l.getAttribute("stroke") || "", sw: parseFloat(l.getAttribute("stroke-width") || "1"), dash: l.getAttribute("stroke-dasharray") || "" });
+    });
+    const paths = new Map();
+    svg.querySelectorAll("path").forEach(p => {
+      const d = (p.getAttribute("d") || "").trim();
+      if (!d) return;
+      paths.set(d, { stroke: p.getAttribute("stroke") || "", sw: parseFloat(p.getAttribute("stroke-width") || "1"), dash: p.getAttribute("stroke-dasharray") || "" });
+    });
+    const textByPos = new Map();
+    texts.forEach(t => {
+      const k = Math.round(t.x / 3) * 3 + "," + Math.round(t.y / 3) * 3;
+      textByPos.set(k, t.txt);
+    });
+    return { circles, rects, disks, lines, paths, textByPos };
+  }
+
+  window.__mountSvgMotion = function(wrapId, svgHtml, opts) {
+    const el = document.getElementById(wrapId);
+    if (!el) return;
+    opts = opts || {};
+    const oldSvg = el.querySelector("svg");
+    const prevSnap = oldSvg ? snapshotSvg(oldSvg) : null;
+    el.innerHTML = svgHtml;
+    const svg = el.querySelector("svg");
+    if (!svg) return;
+
+    const ctx = window.__mCtx || { animate: false, speed: 1 };
+    const spd = ctx.speed || 1;
+    svg.style.setProperty("--m-spd", String(spd));
+
+    // Always-on subtle living flow on active dashed arrows/arcs drawn by the original SVG
+    // Skip short legend swatches (<32px), ghost edges (opacity<0.6), and straight vertical cut dividers without markers
+    svg.querySelectorAll("path, line").forEach(edge => {
+      const dash = edge.getAttribute("stroke-dasharray") || "";
+      const st = edge.getAttribute("stroke") || "";
+      if (!dash || !isActiveColor(st)) return;
+      const op = parseFloat(edge.getAttribute("opacity") || "1");
+      if (!isNaN(op) && op < 0.6) return;
+      const hasMk = !!(edge.getAttribute("marker-end") || edge.getAttribute("marker-start"));
+      if (edge.tagName.toLowerCase() === "line") {
+        const x1 = parseFloat(edge.getAttribute("x1") || "0"), y1 = parseFloat(edge.getAttribute("y1") || "0");
+        const x2 = parseFloat(edge.getAttribute("x2") || "0"), y2 = parseFloat(edge.getAttribute("y2") || "0");
+        const len = Math.hypot(x2 - x1, y2 - y1);
+        if (len < 32) return;
+        if (!hasMk && Math.abs(x2 - x1) < 4) return;
+      } else if (typeof edge.getTotalLength === "function") {
+        try { if (edge.getTotalLength() < 32) return; } catch (e) {}
+      }
+      if (hasMk || parseFloat(edge.getAttribute("stroke-width") || "1") >= 2) {
+        edge.classList.add("m-dash-flow");
+      }
+    });
+
+    if (!ctx.animate || !prevSnap || !svg.animate) return;
+
+    const dur = d => Math.max(160, Math.round(d / spd));
+    const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const curTexts = Array.from(svg.querySelectorAll("text"));
+    function findTextsNear(cx, cy, maxD) {
+      return curTexts.filter(t => {
+        const tx = parseFloat(t.getAttribute("x") || "0");
+        const ty = parseFloat(t.getAttribute("y") || "0");
+        return Math.hypot(tx - cx, ty - cy) <= maxD;
+      });
+    }
+
+    // 1. Physical 3-stage Hanoi disk flight ONLY (strictly unique "盘 N" disks; locked rect+text!)
+    const diskAnimated = new Set();
+    if (opts.flip === "disk") {
+      svg.querySelectorAll("rect").forEach(r => {
+        const x = Math.round(parseFloat(r.getAttribute("x") || "0"));
+        const y = Math.round(parseFloat(r.getAttribute("y") || "0"));
+        const w = Math.round(parseFloat(r.getAttribute("width") || "0"));
+        const h = Math.round(parseFloat(r.getAttribute("height") || "0"));
+        if (h !== 27 || y < 100 || w < 48 || w > 140) return;
+        const near = findTextsNear(x + w / 2, y + h / 2, w * 0.45);
+        const valEl = near.find(t => /^盘\s*\d+$/.test((t.textContent || "").trim()));
+        if (!valEl) return;
+        const val = valEl.textContent.trim();
+        const old = prevSnap.disks.find(d => d.val === val && (Math.abs(d.x - x) > 25 || Math.abs(d.y - y) > 10));
+        if (!old) return;
+        diskAnimated.add(r);
+        const dx = old.x - x, dy = old.y - y;
+        const liftY = Math.min(-42, -(y - 82));
+        const kf = [
+          { transform: "translate(" + dx + "px," + dy + "px)" },
+          { transform: "translate(" + dx + "px," + liftY + "px)", offset: 0.28 },
+          { transform: "translate(0px," + liftY + "px)", offset: 0.72 },
+          { transform: "translate(0px,0px)" }
+        ];
+        const dMs = dur(560);
+        r.animate(kf, { duration: dMs, easing: ease });
+        near.forEach(t => t.animate(kf, { duration: dMs, easing: ease }));
+      });
+    }
+
+    // 2. Edge growth (stroke-dashoffset for markerless solid edges; clean fade-in for marker-end edges), coverage sweep & rejection shake
+    svg.querySelectorAll("line, path").forEach(edge => {
+      if (edge.closest("defs")) return;
+      const isLine = edge.tagName.toLowerCase() === "line";
+      const st = edge.getAttribute("stroke") || "";
+      const sw = parseFloat(edge.getAttribute("stroke-width") || "1");
+      const dash = edge.getAttribute("stroke-dasharray") || "";
+      const hasMk = !!(edge.getAttribute("marker-end") || edge.getAttribute("marker-start"));
+      if (!st || st === "none") return;
+
+      let prev = null;
+      if (isLine) {
+        const x1 = Math.round(parseFloat(edge.getAttribute("x1") || "0"));
+        const y1 = Math.round(parseFloat(edge.getAttribute("y1") || "0"));
+        const x2 = Math.round(parseFloat(edge.getAttribute("x2") || "0"));
+        const y2 = Math.round(parseFloat(edge.getAttribute("y2") || "0"));
+        prev = prevSnap.lines.get(x1 + "," + y1 + "," + x2 + "," + y2);
+        const len = Math.hypot(x2 - x1, y2 - y1);
+        if (len < 16) return;
+
+        // Newly appearing long cover line (Munkres / Checkmark)
+        if (!prev && isActiveColor(st) && sw >= 2) {
+          if (Math.abs(x2 - x1) > 105 && Math.abs(y2 - y1) < 6) {
+            edge.style.transformBox = "fill-box";
+            edge.style.transformOrigin = (x2 >= x1 ? "left center" : "right center");
+            edge.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: dur(320), easing: ease });
+            return;
+          }
+          if (Math.abs(y2 - y1) > 75 && Math.abs(x2 - x1) < 6) {
+            edge.style.transformBox = "fill-box";
+            edge.style.transformOrigin = (y2 >= y1 ? "center top" : "center bottom");
+            edge.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: dur(320), easing: ease });
+            return;
+          }
+        }
+      } else {
+        prev = prevSnap.paths.get((edge.getAttribute("d") || "").trim());
+      }
+
+      const newlyActive = (!prev && isActiveColor(st)) || (prev && prev.stroke !== st && isActiveColor(st));
+      if (!newlyActive) return;
+
+      if (opts.shakeRose && isRoseColor(st) && (dash || sw >= 2.2)) {
+        edge.style.transformBox = "fill-box";
+        edge.style.transformOrigin = "center";
+        edge.animate([
+          { transform: "translate(0px,0px)" },
+          { transform: "translate(-3.5px,2px)" },
+          { transform: "translate(3.5px,-2px)" },
+          { transform: "translate(-2px,1px)" },
+          { transform: "translate(0px,0px)" }
+        ], { duration: dur(380), easing: "ease-in-out" });
+      } else if (!dash && !hasMk && typeof edge.getTotalLength === "function") {
+        const L = Math.ceil(edge.getTotalLength() || 100);
+        if (L > 16 && L < 1400) {
+          edge.animate([
+            { strokeDasharray: L + " " + L, strokeDashoffset: L },
+            { strokeDasharray: L + " " + L, strokeDashoffset: 0 }
+          ], { duration: dur(360), easing: ease });
+        }
+      } else if (hasMk) {
+        edge.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: dur(240), easing: ease });
+      }
+    });
+
+    // 3. New node gentle spring pop + color-change pulse on <circle> (skip bulk layout switches)
+    const newCircles = [];
+    const changedCircles = [];
+    svg.querySelectorAll("circle").forEach(c => {
+      const cx = Math.round(parseFloat(c.getAttribute("cx") || "0"));
+      const cy = Math.round(parseFloat(c.getAttribute("cy") || "0"));
+      const r = parseFloat(c.getAttribute("r") || "0");
+      if (r < 6 || r > 45) return;
+      const prev = prevSnap.circles.get(cx + "," + cy);
+      if (!prev) newCircles.push(c);
+      else if (prev.fill !== (c.getAttribute("fill") || "") || prev.stroke !== (c.getAttribute("stroke") || "")) changedCircles.push(c);
+    });
+    if (newCircles.length <= 6) {
+      newCircles.forEach((c, idx) => {
+        c.style.transformBox = "fill-box"; c.style.transformOrigin = "center";
+        c.animate([{ transform: "scale(0.68)" }, { transform: "scale(1.06)", offset: 0.72 }, { transform: "scale(1)" }],
+          { duration: dur(300), delay: Math.min(idx * 24, 96), easing: ease });
+      });
+    }
+    changedCircles.forEach(c => {
+      c.style.transformBox = "fill-box"; c.style.transformOrigin = "center";
+      c.animate([{ transform: "scale(1)" }, { transform: "scale(1.10)" }, { transform: "scale(1)" }], { duration: dur(320), easing: ease });
+    });
+
+    // 4. Stack-frame slide-in ONLY for explicit stack/queue panes (never animate Hanoi disks or header badges; never hide pills behind white text!)
+    if (opts.flip === "stack") {
+      const newRects = [];
+      svg.querySelectorAll("rect").forEach(r => {
+        if (diskAnimated.has(r)) return;
+        const x = Math.round(parseFloat(r.getAttribute("x") || "0"));
+        const y = Math.round(parseFloat(r.getAttribute("y") || "0"));
+        const w = Math.round(parseFloat(r.getAttribute("width") || "0"));
+        const h = Math.round(parseFloat(r.getAttribute("height") || "0"));
+        if (w < 18 || h < 16 || w >= 240 || h >= 120 || y < 60) return;
+        if (!prevSnap.rects.has(x + "," + y + "," + w + "," + h)) newRects.push({ r, x, y, w, h });
+      });
+      if (newRects.length <= 4) {
+        newRects.forEach((it, idx) => {
+          const kf = [{ opacity: 0.2, transform: "translateY(-14px)" }, { opacity: 1, transform: "translateY(0px)" }];
+          const dMs = dur(280);
+          it.r.animate(kf, { duration: dMs, delay: idx * 24, easing: ease });
+          findTextsNear(it.x + it.w / 2, it.y + it.h / 2, Math.max(it.w, it.h) * 0.45)
+            .forEach(t => t.animate(kf, { duration: dMs, delay: idx * 24, easing: ease }));
+        });
+      }
+    }
+
+    // 5. Crisp value-change pulse on modified <text> cells & newly appearing ✓/0*/0' marks
+    curTexts.forEach(t => {
+      const x = parseFloat(t.getAttribute("x") || "0");
+      const y = parseFloat(t.getAttribute("y") || "0");
+      const txt = (t.textContent || "").trim();
+      if (!txt) return;
+      const pk = Math.round(x / 3) * 3 + "," + Math.round(y / 3) * 3;
+      const oldTxt = prevSnap.textByPos.get(pk);
+      if (oldTxt !== undefined && oldTxt !== txt && txt.length <= 14) {
+        t.style.transformBox = "fill-box"; t.style.transformOrigin = "center";
+        t.animate([{ transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: dur(320), easing: ease });
+      } else if (oldTxt === undefined && /^(?:✓|0\*|0'|×)$/.test(txt)) {
+        t.style.transformBox = "fill-box"; t.style.transformOrigin = "center";
+        t.animate([{ opacity: 0.2, transform: "scale(0.55)" }, { opacity: 1, transform: "scale(1.14)", offset: 0.7 }, { opacity: 1, transform: "scale(1)" }],
+          { duration: dur(300), easing: ease });
+      }
+    });
+  };
+})();
+/* === MOTION_V7_JS_END === */
+
 
   function goSec(idx) {
     stopAllPlayers();
@@ -2619,7 +3501,7 @@ for c ← 0 to 9 do
         <text x="664" y="297" font-size="12" fill="var(--text-2)">冒泡总期望 = 逆序数 n(n−1)/4；首趟期望交换 n − Hₙ</text>
         <text x="664" y="313" font-size="12" fill="var(--muted)">选择排序每趟只记最小下标，总交换 ≤ n−1，但恒 Θ(n²)</text>
       </svg>`;
-      document.getElementById("bhSvgWrap").innerHTML = svg;
+      window.__mountSvgMotion("bhSvgWrap", svg, {flip:"none"});
       return;
     }
 
@@ -2701,7 +3583,7 @@ for c ← 0 to 9 do
       <text x="664" y="307" font-size="12" fill="var(--text-2)">下轮弹 5 放位 3，再弹 5̄ 放位 2 → 结果为 [4, 5̄, 5, 6]</text>
       <text x="664" y="326" font-size="12" font-weight="700" fill="var(--text)">两个 5 经两次翻转恰回到原顺序，故须取 {5, 5̄, 4}！</text>
     </svg>`;
-    document.getElementById("bhSvgWrap").innerHTML = svg;
+    window.__mountSvgMotion("bhSvgWrap", svg, {flip:"none"});
   }
 
   document.getElementById("bhModeBubble").addEventListener("click", () => { stopAllPlayers(); bhMode = "bubble"; renderBH(); });
@@ -2743,64 +3625,211 @@ for c ← 0 to 9 do
     { title: "最坏构造：奇小偶大，Shell 偶步长永不交叉", arr: [1,5,2,6,3,7,4,8], h: 0, stage: "worst", groups: null, note: "n=2^k 时 h=n/2..2 全偶，h=1 前仍留 n(n−2)/8 = Ω(n²) 逆序对" }
   ];
 
+  let __isInsStage = null;
+  let __isInsLastIdx = 0;
+  let __isShStage = null;
+  let __isShLastIdx = 0;
+
+  const __IS_INS_ITEMS = [
+    { id: "v5", label: "5", group: "" },
+    { id: "v2", label: "2", group: "" },
+    { id: "v4", label: "4", group: "" },
+    { id: "v6", label: "6", group: "" },
+    { id: "v1", label: "1", group: "" },
+    { id: "v3", label: "3", group: "" }
+  ];
+  const __IS_INS_PLAN = [
+    {
+      order: ["v5","v2","v4","v6","v1","v3"],
+      settled: ["v5"], range: [0, 0],
+      ptrs: [{ key: "k", label: "待插 A[2]=2", slot: 1, cls: "p-k" }],
+      anim: null, badge: "有序前缀 [1] ｜ 比较 0 次 · 移动 0 次", badgeCls: "info"
+    },
+    {
+      order: ["v2","v5","v4","v6","v1","v3"],
+      settled: ["v2","v5"], range: [0, 1],
+      ptrs: [{ key: "k", label: "2 落位 [1]", slot: 0, cls: "p-g" }],
+      anim: {
+        type: "shiftInsert", movedId: "v2", fromSlot: 1, toSlot: 0,
+        shiftRange: [0, 0], shiftedIds: ["v5"],
+        arcs: [{ from: 1, to: 0, color: "#059669", label: "2 插入 [1]，5 右移至 [2]", transient: true }]
+      },
+      badge: "第 1 趟：比 1 次 · 移 1 次", badgeCls: "ok"
+    },
+    {
+      order: ["v2","v4","v5","v6","v1","v3"],
+      settled: ["v2","v4","v5"], range: [0, 2],
+      ptrs: [{ key: "k", label: "4 落位 [2]", slot: 1, cls: "p-g" }],
+      anim: {
+        type: "shiftInsert", movedId: "v4", fromSlot: 2, toSlot: 1,
+        shiftRange: [1, 1], shiftedIds: ["v5"],
+        arcs: [{ from: 2, to: 1, color: "#059669", label: "4 插入 [2]，5 右移至 [3]（2≤4 停）", transient: true }]
+      },
+      badge: "第 2 趟：比 2 次 · 移 1 次", badgeCls: "ok"
+    },
+    {
+      order: ["v2","v4","v5","v6","v1","v3"],
+      settled: ["v2","v4","v5","v6"], range: [0, 3],
+      comparing: ["v5","v6"],
+      ptrs: [{ key: "k", label: "5≤6 原位定", slot: 3, cls: "p-g" }],
+      anim: null,
+      arcs: [{ from: 2, to: 3, color: "#2563eb", label: "比较 5 ≤ 6：零移动，原位归入前缀 ✓", bidirectional: true }],
+      badge: "第 3 趟：比 1 次 · 移 0 次（最好情形）", badgeCls: "ok"
+    },
+    {
+      order: ["v1","v2","v4","v5","v6","v3"],
+      settled: ["v1","v2","v4","v5","v6"], range: [0, 4],
+      ptrs: [{ key: "k", label: "1 落位 [1]", slot: 0, cls: "p-k" }],
+      anim: {
+        type: "shiftInsert", movedId: "v1", fromSlot: 4, toSlot: 0,
+        shiftRange: [0, 3], shiftedIds: ["v2","v4","v5","v6"],
+        arcs: [{ from: 4, to: 0, color: "#e11d48", label: "1 插入 [1]，[2,4,5,6] 整体右移 +1", transient: true }]
+      },
+      badge: "第 4 趟：比 4 次 · 移 4 次（最坏触发）", badgeCls: "bad"
+    },
+    {
+      order: ["v1","v2","v3","v4","v5","v6"],
+      settled: ["v1","v2","v3","v4","v5","v6"], range: [0, 5],
+      ptrs: [{ key: "k", label: "3 落位 [3] ✓", slot: 2, cls: "p-g" }],
+      anim: {
+        type: "shiftInsert", movedId: "v3", fromSlot: 5, toSlot: 2,
+        shiftRange: [2, 4], shiftedIds: ["v4","v5","v6"],
+        arcs: [{ from: 5, to: 2, color: "#059669", label: "3 插入 [3]，[4,5,6] 右移 +1，全序完成 ✓", transient: true }]
+      },
+      badge: "✓ 排序完成：总计 12 次比较 · 9 次移动", badgeCls: "ok"
+    }
+  ];
+
+  const __IS_SH_ITEMS = [
+    { id: "s21", label: "21" }, { id: "s16", label: "16" },
+    { id: "s10", label: "10" }, { id: "s13", label: "13" },
+    { id: "s29", label: "29" }, { id: "s12", label: "12" },
+    { id: "s7",  label: "7"  }, { id: "s18", label: "18" }
+  ];
+  const __SH_G4_CLS = ["grp-blue","grp-purple","grp-green","grp-amber","grp-blue","grp-purple","grp-green","grp-amber"];
+  const __SH_G2_CLS = ["grp-blue","grp-purple","grp-blue","grp-purple","grp-blue","grp-purple","grp-blue","grp-purple"];
+  const __SH_DONE_CLS = ["grp-green","grp-green","grp-green","grp-green","grp-green","grp-green","grp-green","grp-green"];
+  const __IS_SH_PLAN = [
+    {
+      order: ["s21","s16","s10","s13","s29","s12","s7","s18"],
+      groups: ["","","","","","","",""],
+      ptrs: [{ key: "h", label: "初始 h=4", slot: 0, cls: "" }],
+      anim: null
+    },
+    {
+      order: ["s21","s16","s10","s13","s29","s12","s7","s18"],
+      groups: __SH_G4_CLS,
+      ptrs: [{ key: "a", label: "第2组", slot: 1, cls: "p-j" }, { key: "b", label: "第3组", slot: 2, cls: "p-g" }],
+      arcs: [
+        { from: 1, to: 5, color: "#7c3aed", label: "h=4 同组配对：[2]↔[6]、[3]↔[7]", bidirectional: true },
+        { from: 2, to: 6, color: "#059669", bidirectional: true }
+      ],
+      anim: null
+    },
+    {
+      order: ["s21","s12","s7","s13","s29","s16","s10","s18"],
+      groups: __SH_G4_CLS,
+      ptrs: [{ key: "a", label: "12↔16", slot: 1, cls: "p-j" }, { key: "b", label: "7↔10", slot: 2, cls: "p-g" }],
+      anim: {
+        type: "swap", pairs: [["s16","s12"], ["s10","s7"]],
+        arcs: [
+          { from: 1, to: 5, color: "#7c3aed", label: "第2、3组远距交换：16↔12、10↔7", bidirectional: true },
+          { from: 2, to: 6, color: "#059669", bidirectional: true }
+        ]
+      }
+    },
+    {
+      order: ["s21","s12","s7","s13","s29","s16","s10","s18"],
+      groups: __SH_G2_CLS,
+      ptrs: [{ key: "a", label: "奇数位组", slot: 0, cls: "" }, { key: "b", label: "偶数位组", slot: 1, cls: "p-j" }],
+      arcs: [{ from: 0, to: 6, color: "#2563eb", label: "h=2：奇位 [21,7,29,10] 待排 · 偶位已有序", transient: true }],
+      anim: null
+    },
+    {
+      order: ["s7","s12","s10","s13","s21","s16","s29","s18"],
+      groups: __SH_G2_CLS,
+      ptrs: [{ key: "a", label: "奇位已升序 ✓", slot: 0, cls: "p-g" }],
+      anim: {
+        type: "permute",
+        arcs: [
+          { from: 2, to: 0, color: "#2563eb", label: "奇位组排序完成：[21,7,29,10] → [7,10,21,29]", transient: true }
+        ]
+      }
+    },
+    {
+      order: ["s7","s10","s12","s13","s16","s18","s21","s29"],
+      groups: __SH_DONE_CLS,
+      settled: ["s7","s10","s12","s13","s16","s18","s21","s29"],
+      ptrs: [{ key: "a", label: "h=1 精调完成 ✓", slot: 3, cls: "p-g" }],
+      anim: {
+        type: "permute",
+        arcs: [{ from: 7, to: 5, color: "#059669", label: "h=1 局部插入（10, 16, 18 归位），全序完成 ✓", transient: true }]
+      }
+    }
+  ];
+
   function renderIS() {
     document.getElementById("isModeInsert").classList.toggle("btn-primary", isMode === "insert");
     document.getElementById("isModeShell").classList.toggle("btn-primary", isMode === "shell");
+    const ctx = window.__mCtx || { animate: false, speed: 1 };
+    const wrap = document.getElementById("isSvgWrap");
 
     if (isMode === "insert") {
+      if (__isShStage) { __isShStage.destroy(); __isShStage = null; }
       const st = INS_STEPS[insIdx];
       document.getElementById("isHeadline").textContent = st.title;
       document.getElementById("isCounter").textContent = `${insIdx + 1} / ${INS_STEPS.length}`;
       document.getElementById("isPrev").disabled = insIdx === 0;
       document.getElementById("isNext").disabled = insIdx === INS_STEPS.length - 1;
 
-      let svg = `<svg viewBox="0 0 1040 338">
-        <rect x="8" y="8" width="600" height="322" rx="12" fill="var(--alt)" stroke="var(--border)"/>
-        <text x="26" y="34" font-size="14.5" font-weight="800" fill="var(--text)">例子 12：{5, 2, 4, 6, 1, 3} 迭代追踪（绿色底线 = 有序前缀）</text>`;
+      if (!document.getElementById("isInsArena")) {
+        if (__isInsStage) { __isInsStage.destroy(); __isInsStage = null; }
+        wrap.innerHTML = `<div class="m-stage-grid">
+          <div class="m-track-box t-blue">
+            <div class="m-track-hdr">
+              <span class="m-track-title" style="color:var(--primary)">例子 12：{5, 2, 4, 6, 1, 3} 物理搬移舞台</span>
+              <span class="m-stab-pill info" id="isInsBadge"></span>
+            </div>
+            <div class="m-arena m-tall" id="isInsArena"></div>
+            <div class="m-hist-strip" id="isInsHist"></div>
+            <div class="m-note-bar" id="isInsNote"></div>
+          </div>
+          <div class="m-side-panel" id="isInsSideSvg"></div>
+        </div>`;
+        __isInsStage = new window.__PhysicalTrackStage(document.getElementById("isInsArena"), __IS_INS_ITEMS, { startIdx: 1, baseY: 90, cardH: 42 });
+        __isInsLastIdx = insIdx;
+      }
 
-      // Draw all iterations up to insIdx as compact history rows + highlighted current row
-      const rowY0 = 56, rowH = 38;
-      INS_STEPS.forEach((row, r) => {
-        const shown = r <= insIdx;
-        const cur = r === insIdx;
-        const y = rowY0 + r * rowH;
-        svg += `<text x="26" y="${y + 23}" font-size="12.5" font-weight="${cur ? 800 : 600}" fill="${cur ? "var(--primary)" : (shown ? "var(--text-2)" : "var(--muted)")}" opacity="${shown ? 1 : 0.32}">${r === 0 ? "初始：" : `第 ${r} 趟：`}</text>`;
-        row.arr.forEach((v, ci) => {
-          const cx = 96 + ci * 74;
-          const isSorted = ci < row.sortedLen;
-          const isInserted = cur && r > 0 && ci === row.keyPos;
-          const fill = !shown ? "var(--alt)" : (isInserted ? "var(--amber-soft)" : (isSorted ? "var(--green-soft)" : "var(--surface)"));
-          const bd = !shown ? "var(--border)" : (isInserted ? "var(--amber)" : (isSorted ? "var(--green)" : "var(--border-strong)"));
-          const tc = !shown ? "var(--muted)" : (isInserted ? "var(--amber)" : (isSorted ? "var(--green)" : "var(--text)"));
-          svg += `<g opacity="${shown ? 1 : 0.25}">
-            <rect x="${cx}" y="${y + 2}" width="62" height="30" rx="6" fill="${fill}" stroke="${bd}" stroke-width="${isInserted ? 2.2 : 1.3}"/>
-            <text x="${cx + 31}" y="${y + 22}" text-anchor="middle" font-size="14.5" font-weight="800" fill="${tc}">${shown ? v : "·"}</text>
-            ${shown && isSorted ? `<line x1="${cx + 14}" y1="${y + 27}" x2="${cx + 48}" y2="${y + 27}" stroke="${isInserted ? "var(--amber)" : "var(--green)"}" stroke-width="2"/>` : ""}
-          </g>`;
-        });
-        if (shown && r > 0) {
-          svg += `<text x="546" y="${y + 22}" font-size="11.8" font-weight="700" fill="${cur ? "var(--amber)" : "var(--muted)"}">比 ${row.cmp} 移 ${row.shifts}</text>`;
-        }
-      });
+      const plan = __IS_INS_PLAN[insIdx];
+      const prevPlan = __IS_INS_PLAN[Math.max(0, __isInsLastIdx)];
+      const doAnim = !!(ctx.animate && insIdx === __isInsLastIdx + 1);
+      __isInsStage.render(plan, prevPlan, doAnim, ctx.speed || 1);
+      __isInsLastIdx = insIdx;
 
-      svg += `<rect x="26" y="286" width="564" height="32" rx="8" fill="var(--surface)" stroke="var(--primary-bd)"/>
-        <text x="40" y="307" font-size="12.8" font-weight="700" fill="var(--text)">${st.note}</text>`;
-
-      // Right side: Average-case E[C_i] table & formula breakdown
-      svg += `<rect x="624" y="8" width="408" height="322" rx="12" fill="var(--alt)" stroke="var(--border)"/>
-        <text x="642" y="34" font-size="14.5" font-weight="800" fill="var(--text)">第 i 个元素的均匀分布期望比较次数</text>
-        <text x="642" y="58" font-size="12.5" fill="var(--text-2)">落入 1..i 各位置概率均为 1/i（以当前 i = ${Math.min(6, insIdx + 1)} 为例）：</text>`;
+      const badgeEl = document.getElementById("isInsBadge");
+      badgeEl.textContent = plan.badge;
+      badgeEl.className = "m-stab-pill " + plan.badgeCls;
+      document.getElementById("isInsNote").textContent = st.note;
+      document.getElementById("isInsHist").innerHTML = INS_STEPS.map((row, r) => {
+        const cls = r === insIdx ? "m-hist-chip cur" : (r < insIdx ? "m-hist-chip done" : "m-hist-chip");
+        const lbl = r === 0 ? "初始" : `第${r}趟(比${row.cmp}/移${row.shifts})`;
+        return `<span class="${cls}">${lbl}</span>`;
+      }).join("");
 
       const curI = Math.max(2, Math.min(6, insIdx + 1));
+      let sideSvg = `<svg viewBox="620 4 416 330">
+        <rect x="624" y="8" width="408" height="322" rx="12" fill="var(--alt)" stroke="var(--border)"/>
+        <text x="642" y="34" font-size="14.5" font-weight="800" fill="var(--text)">第 i 个元素的均匀分布期望比较次数</text>
+        <text x="642" y="58" font-size="12.5" fill="var(--text-2)">落入 1..i 各位置概率均为 1/i（以当前 i = ${curI} 为例）：</text>`;
       for (let j = 1; j <= curI; j++) {
         const bx = 642 + (j - 1) * 62;
         const cmps = j === 1 ? curI - 1 : curI - j + 1;
-        svg += `<rect x="${bx}" y="70" width="56" height="54" rx="7" fill="var(--surface)" stroke="${j === 1 ? "var(--amber)" : "var(--primary-bd)"}" stroke-width="1.5"/>
+        sideSvg += `<rect x="${bx}" y="70" width="56" height="54" rx="7" fill="var(--surface)" stroke="${j === 1 ? "var(--amber)" : "var(--primary-bd)"}" stroke-width="1.5"/>
           <text x="${bx + 28}" y="89" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">位 ${j}</text>
           <text x="${bx + 28}" y="112" text-anchor="middle" font-size="13.5" font-weight="800" fill="${j === 1 ? "var(--amber)" : "var(--primary)"}">${cmps} 次</text>`;
       }
       const expCi = ((curI + 1) / 2 - 1 / curI).toFixed(2);
-      svg += `<rect x="642" y="138" width="372" height="176" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+      sideSvg += `<rect x="642" y="138" width="372" height="176" rx="9" fill="var(--surface)" stroke="var(--border)"/>
         <text x="656" y="162" font-size="13" font-weight="800" fill="var(--primary)">当前 i = ${curI} 时：E[C_${curI}] = (${curI}+1)/2 − 1/${curI} = ${expCi}</text>
         <text x="656" y="188" font-size="12.5" fill="var(--text-2)">• 插首位（j = 1）无需越界外多比 1 次：比 i − 1 次</text>
         <text x="656" y="210" font-size="12.5" fill="var(--text-2)">• 插其余位（2 ≤ j ≤ i）需比到不大于为止：比 i − j + 1 次</text>
@@ -2809,11 +3838,12 @@ for c ← 0 to 9 do
         <text x="656" y="286" font-size="12" fill="var(--muted)">注：外层求和下界须为 i = 2（第 1 个元素无需比较），</text>
         <text x="656" y="303" font-size="12" fill="var(--muted)">代入 n = 2 核验得 E[C] = 1 + 1.5 − 1.5 = 1，与实际吻合。</text>
       </svg>`;
-      document.getElementById("isSvgWrap").innerHTML = svg;
+      window.__mountSvgMotion("isInsSideSvg", sideSvg, { flip: "none" });
       return;
     }
 
     // Shell Sort rendering
+    if (__isInsStage) { __isInsStage.destroy(); __isInsStage = null; }
     const st = SH_STEPS[shIdx];
     document.getElementById("isHeadline").textContent = st.title;
     document.getElementById("isCounter").textContent = `${shIdx + 1} / ${SH_STEPS.length}`;
@@ -2827,28 +3857,24 @@ for c ← 0 to 9 do
       { fg: "var(--amber)", bg: "var(--amber-soft)" }
     ];
 
-    let svg = `<svg viewBox="0 0 1040 356">`;
-
     if (st.stage === "worst") {
-      // Worst-case parity diagram + Gap sequence comparison table
-      svg += `<rect x="8" y="8" width="1024" height="340" rx="12" fill="var(--alt)" stroke="var(--border)"/>
+      if (__isShStage) { __isShStage.destroy(); __isShStage = null; }
+      let svg = `<svg viewBox="0 0 1040 356">
+        <rect x="8" y="8" width="1024" height="340" rx="12" fill="var(--alt)" stroke="var(--border)"/>
         <text x="520" y="36" text-anchor="middle" font-size="15.5" font-weight="800" fill="var(--rose)">Shell 原始步长最坏构造（n = 2^k = 8）：奇位全放最小 4 数，偶位全放最大 4 数</text>`;
       const wArr = [1, 5, 2, 6, 3, 7, 4, 8];
       wArr.forEach((v, i) => {
-        const isOdd = i % 2 === 0; // 1-based odd
+        const isOdd = i % 2 === 0;
         const x = 66 + i * 116;
         svg += `<rect x="${x}" y="58" width="94" height="50" rx="9" fill="${isOdd ? "var(--primary-soft)" : "var(--rose-soft)"}" stroke="${isOdd ? "var(--primary)" : "var(--rose)"}" stroke-width="2"/>
           <text x="${x + 47}" y="89" text-anchor="middle" font-size="18" font-weight="800" fill="${isOdd ? "var(--primary)" : "var(--rose)"}">${v}</text>
           <text x="${x + 47}" y="126" text-anchor="middle" font-size="12.2" font-weight="700" fill="var(--muted)">位 ${i + 1}（${isOdd ? "奇 · 小" : "偶 · 大"}）</text>`;
       });
-      // Arcs showing h=4 and h=2 stay strictly inside odd or even
       svg += `<path d="M 113 136 Q 229 170 345 136" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5,3"/>
         <path d="M 345 136 Q 461 170 577 136" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5,3"/>
         <path d="M 229 136 Q 345 186 461 136" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5,3"/>
         <path d="M 461 136 Q 577 186 693 136" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5,3"/>
         <text x="520" y="182" text-anchor="middle" font-size="13.2" font-weight="800" fill="var(--text)">h = 4、h = 2 全为偶数 → 奇位只在奇位内比，偶位只在偶位内比，奇偶永不交叉！</text>`;
-
-      // Bottom comparison cards for gap sequences
       const gaps = [
         { name: "Shell 原始步长", seq: "n/2, n/4, …, 1", bigO: "Θ(n²)", col: "var(--rose)", bg: "var(--rose-soft)", d1: "n=2^k 时步长全偶，奇偶位永不交叉", d2: "h=1 前仍留 n(n−2)/8 逆序对（n=8 留 6 对）" },
         { name: "Hibbard 步长", seq: "hᵢ = 2hᵢ₋₁ + 1 (1,3,7…)", bigO: "Θ(n^(3/2))", col: "var(--amber)", bg: "var(--amber-soft)", d1: "相邻步长互质，彻底打破奇偶隔离", d2: "最坏时间复杂度降至 Θ(n^(3/2))" },
@@ -2865,80 +3891,76 @@ for c ← 0 to 9 do
           <text x="${gx + 14}" y="306" font-size="12" fill="var(--text-2)">${g.d2}</text>`;
       });
       svg += `</svg>`;
-      document.getElementById("isSvgWrap").innerHTML = svg;
+      window.__mountSvgMotion("isSvgWrap", svg, { flip: "none" });
       return;
     }
 
-    // Normal Shell Sort steps 0..5
-    svg += `<rect x="8" y="8" width="1024" height="340" rx="12" fill="var(--alt)" stroke="var(--border)"/>
-      <text x="28" y="34" font-size="14.5" font-weight="800" fill="var(--text)">主数组 A[1..8]（当前步长 h = ${st.h}）</text>
-      <text x="1012" y="34" text-anchor="end" font-size="12.8" font-weight="700" fill="var(--primary)">${st.note}</text>`;
+    if (!document.getElementById("isShArena")) {
+      if (__isShStage) { __isShStage.destroy(); __isShStage = null; }
+      wrap.innerHTML = `<div class="m-sh-stack">
+        <div class="m-track-box t-blue">
+          <div class="m-track-hdr">
+            <span class="m-track-title" id="isShTitle" style="color:var(--primary)"></span>
+            <span class="m-track-note" id="isShNote"></span>
+          </div>
+          <div class="m-arena" id="isShArena"></div>
+        </div>
+        <div class="m-sh-lower" id="isShLowerSvg"></div>
+      </div>`;
+      __isShStage = new window.__PhysicalTrackStage(document.getElementById("isShArena"), __IS_SH_ITEMS, { startIdx: 1, baseY: 92, cardH: 42 });
+      __isShLastIdx = shIdx;
+    }
 
-    const ax0 = 96, aw = 96, ag = 12;
-    st.arr.forEach((v, i) => {
-      const x = ax0 + i * (aw + ag);
-      let c = { fg: "var(--text)", bg: "var(--surface)" };
-      if (st.stage === "done") c = { fg: "var(--green)", bg: "var(--green-soft)" };
-      else if (st.h === 4 && st.stage !== "init") c = grpCols[i % 4];
-      else if (st.h === 2) c = grpCols[i % 2];
-      svg += `<rect x="${x}" y="52" width="${aw}" height="46" rx="8" fill="${c.bg}" stroke="${st.stage === "init" ? "var(--border-strong)" : c.fg}" stroke-width="${st.stage === "init" ? 1.4 : 2}"/>
-        <text x="${x + aw / 2}" y="81" text-anchor="middle" font-size="17" font-weight="800" fill="${c.fg}">${v}</text>
-        <text x="${x + aw / 2}" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">A[${i + 1}]</text>`;
-    });
+    document.getElementById("isShTitle").textContent = `主数组 A[1..8]（当前步长 h = ${st.h}）`;
+    document.getElementById("isShNote").textContent = st.note;
 
+    const shPlan = __IS_SH_PLAN[shIdx];
+    const shPrev = __IS_SH_PLAN[Math.max(0, Math.min(5, __isShLastIdx))];
+    const doShAnim = !!(ctx.animate && shIdx === __isShLastIdx + 1);
+    __isShStage.render(shPlan, shPrev, doShAnim, ctx.speed || 1);
+    __isShLastIdx = shIdx;
+
+    let lsvg = `<svg viewBox="0 162 1040 162">`;
     if (st.stage === "g4raw" || st.stage === "g4srt") {
-      // 4 dashed group boxes below
       st.groups.forEach((g, gi) => {
-        const bx = 46 + gi * 244, by = 176, bw = 220, bh = 120;
+        const bx = 46 + gi * 244, by = 172, bw = 220, bh = 126;
         const c = grpCols[gi];
         const i1 = gi, i2 = gi + 4;
-        const x1 = ax0 + i1 * (aw + ag) + aw / 2;
-        const x2 = ax0 + i2 * (aw + ag) + aw / 2;
-        svg += `<line x1="${x1}" y1="122" x2="${bx + 62}" y2="${by}" stroke="${c.fg}" stroke-width="1.8" stroke-dasharray="4,3"/>
-          <line x1="${x2}" y1="122" x2="${bx + 158}" y2="${by}" stroke="${c.fg}" stroke-width="1.8" stroke-dasharray="4,3"/>
-          <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="var(--surface)" stroke="${c.fg}" stroke-width="2" stroke-dasharray="6,4"/>
+        lsvg += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="var(--surface)" stroke="${c.fg}" stroke-width="2" stroke-dasharray="6,4"/>
           <text x="${bx + bw / 2}" y="${by + 26}" text-anchor="middle" font-size="13" font-weight="800" fill="${c.fg}">第 ${gi + 1} 组（下标 ${i1 + 1}, ${i2 + 1}）</text>`;
         g.forEach((val, vi) => {
           const cx = bx + 28 + vi * 94;
-          svg += `<rect x="${cx}" y="${by + 42}" width="70" height="44" rx="7" fill="${c.bg}" stroke="${c.fg}" stroke-width="1.8"/>
+          lsvg += `<rect x="${cx}" y="${by + 42}" width="70" height="44" rx="7" fill="${c.bg}" stroke="${c.fg}" stroke-width="1.8"/>
             <text x="${cx + 35}" y="${by + 70}" text-anchor="middle" font-size="16" font-weight="800" fill="${c.fg}">${val}</text>`;
         });
         const changed = st.stage === "g4srt" && (gi === 1 || gi === 2);
-        svg += `<text x="${bx + bw / 2}" y="${by + 108}" text-anchor="middle" font-size="12" font-weight="700" fill="${changed ? "var(--rose)" : "var(--muted)"}">${st.stage === "g4raw" ? "待组内插入排序" : (changed ? "已交换有序 ✓" : "原本有序 ✓")}</text>`;
+        lsvg += `<text x="${bx + bw / 2}" y="${by + 110}" text-anchor="middle" font-size="12" font-weight="700" fill="${changed ? "var(--rose)" : "var(--muted)"}">${st.stage === "g4raw" ? "待组内插入排序" : (changed ? "已交换有序 ✓" : "原本有序 ✓")}</text>`;
       });
     } else if (st.stage === "g2raw" || st.stage === "g2srt") {
-      // 2 dashed group boxes (odd & even)
       st.groups.forEach((g, gi) => {
-        const bx = 56 + gi * 476, by = 176, bw = 452, bh = 126;
+        const bx = 56 + gi * 476, by = 172, bw = 452, bh = 128;
         const c = grpCols[gi];
-        for (let k = 0; k < 4; k++) {
-          const origIdx = gi + k * 2;
-          const ox = ax0 + origIdx * (aw + ag) + aw / 2;
-          const tx = bx + 54 + k * 104;
-          svg += `<line x1="${ox}" y1="122" x2="${tx}" y2="${by}" stroke="${c.fg}" stroke-width="1.7" stroke-dasharray="4,3"/>`;
-        }
-        svg += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="var(--surface)" stroke="${c.fg}" stroke-width="2" stroke-dasharray="6,4"/>
+        lsvg += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="var(--surface)" stroke="${c.fg}" stroke-width="2" stroke-dasharray="6,4"/>
           <text x="${bx + bw / 2}" y="${by + 28}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${c.fg}">${gi === 0 ? "第 1 子数组（奇数位 1, 3, 5, 7）" : "第 2 子数组（偶数位 2, 4, 6, 8）"}</text>`;
         g.forEach((val, vi) => {
           const cx = bx + 20 + vi * 106;
-          svg += `<rect x="${cx}" y="${by + 46}" width="88" height="44" rx="7" fill="${c.bg}" stroke="${c.fg}" stroke-width="1.8"/>
+          lsvg += `<rect x="${cx}" y="${by + 46}" width="88" height="44" rx="7" fill="${c.bg}" stroke="${c.fg}" stroke-width="1.8"/>
             <text x="${cx + 44}" y="${by + 74}" text-anchor="middle" font-size="16" font-weight="800" fill="${c.fg}">${val}</text>`;
         });
-        svg += `<text x="${bx + bw / 2}" y="${by + 112}" text-anchor="middle" font-size="12.2" font-weight="700" fill="${st.stage === "g2srt" ? "var(--green)" : "var(--muted)"}">${st.stage === "g2raw" ? "组内执行直接插入排序" : (gi === 0 ? "排为 [7, 10, 21, 29] ✓" : "原已升序，0 次移动 ✓")}</text>`;
+        lsvg += `<text x="${bx + bw / 2}" y="${by + 114}" text-anchor="middle" font-size="12.2" font-weight="700" fill="${st.stage === "g2srt" ? "var(--green)" : "var(--muted)"}">${st.stage === "g2raw" ? "组内执行直接插入排序" : (gi === 0 ? "排为 [7, 10, 21, 29] ✓" : "原已升序，0 次移动 ✓")}</text>`;
       });
     } else if (st.stage === "init") {
-      svg += `<rect x="140" y="176" width="760" height="114" rx="11" fill="var(--surface)" stroke="var(--primary-bd)"/>
+      lsvg += `<rect x="120" y="176" width="800" height="114" rx="11" fill="var(--surface)" stroke="var(--primary-bd)"/>
         <text x="520" y="214" text-anchor="middle" font-size="15.5" font-weight="800" fill="var(--primary)">希尔排序核心：先粗调（h=4 → h=2）消除远距逆序，再精调（h=1）</text>
         <text x="520" y="246" text-anchor="middle" font-size="13.5" fill="var(--text-2)">步长缩减为 h = 1 时数组已基本有序，直接插入排序接近 Θ(n)</text>
         <text x="520" y="272" text-anchor="middle" font-size="12.5" fill="var(--muted)">提示：继续按 ↓ 可查看 h=4、h=2、h=1 完整演化与最后一步最坏构造</text>`;
     } else {
-      svg += `<rect x="140" y="176" width="760" height="114" rx="11" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+      lsvg += `<rect x="120" y="176" width="800" height="114" rx="11" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
         <text x="520" y="216" text-anchor="middle" font-size="16" font-weight="800" fill="var(--green)">✓ 步长 h = 1 终趟插入完成！最终序列 [7, 10, 12, 13, 16, 18, 21, 29]</text>
         <text x="520" y="250" text-anchor="middle" font-size="13.5" fill="var(--text-2)">相比普通直接插入排序大幅减少远距搬移；下一步将展示 Shell 步长最坏构造！</text>`;
     }
-
-    svg += `</svg>`;
-    document.getElementById("isSvgWrap").innerHTML = svg;
+    lsvg += `</svg>`;
+    window.__mountSvgMotion("isShLowerSvg", lsvg, { flip: "none" });
   }
 
   document.getElementById("isModeInsert").addEventListener("click", () => { stopAllPlayers(); isMode = "insert"; renderIS(); });
@@ -3069,7 +4091,7 @@ for c ← 0 to 9 do
         <rect x="26" y="302" width="988" height="32" rx="8" fill="var(--surface)" stroke="var(--primary-bd)"/>
         <text x="520" y="323" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">${st.note}</text>
       </svg>`;
-      document.getElementById("mgSvgWrap").innerHTML = svg;
+      window.__mountSvgMotion("mgSvgWrap", svg, {flip:"none"});
       return;
     }
 
@@ -3143,7 +4165,7 @@ for c ← 0 to 9 do
       svg += plotChart(528, "(b) 最差情况下比较次数对比", 210000, [0,50000,100000,150000,200000],
         n => n * log2(n) - n + 1, n => 1.5 * n * log2(n), "n log₂n − n + 1", "3/2 n log₂n (= 3n log₄n)", w2, w4);
       svg += `</svg>`;
-      document.getElementById("mgSvgWrap").innerHTML = svg;
+      window.__mountSvgMotion("mgSvgWrap", svg, {flip:"none"});
       return;
     }
 
@@ -3218,7 +4240,7 @@ for c ← 0 to 9 do
         <text x="${bx + 23}" y="324" text-anchor="middle" font-size="15" font-weight="800" fill="${has ? "var(--green)" : "var(--muted)"}">${has ? st.out[i] : "·"}</text>`;
     }
     svg += `<text x="572" y="324" font-size="12.5" font-weight="700" fill="var(--text-2)">${String(st.note).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</text></svg>`;
-    document.getElementById("mgSvgWrap").innerHTML = svg;
+    window.__mountSvgMotion("mgSvgWrap", svg, {flip:"none"});
   }
 
   document.getElementById("mgModeBU").addEventListener("click", () => { stopAllPlayers(); mgMode = "bu"; renderMG(); });
@@ -3478,7 +4500,7 @@ for c ← 0 to 9 do
       svg += drawPipeline(576, true);
       svg += `<rect x="12" y="428" width="1096" height="30" rx="8" fill="var(--surface)" stroke="var(--primary-bd)"/>
         <text x="560" y="448" text-anchor="middle" font-size="12.6" font-weight="700" fill="var(--text)">${st.note}</text></svg>`;
-      document.getElementById("ttSvgWrap").innerHTML = svg;
+      window.__mountSvgMotion("ttSvgWrap", svg, {flip:"none"});
       return;
     }
 
@@ -3560,7 +4582,7 @@ for c ← 0 to 9 do
       <text x="650" y="310" font-size="12.2" fill="var(--text)">• 零兄弟访存 + 哨兵 ∞ 自动收尾，最适合多路外排序</text>
       <text x="650" y="329" font-size="11.8" font-weight="700" fill="var(--green)">k=1024 时：最小堆 ~20 次比较 vs 败者树严格 10 次</text>
     </svg>`;
-    document.getElementById("ttSvgWrap").innerHTML = svg;
+    window.__mountSvgMotion("ttSvgWrap", svg, {flip:"none"});
   }
 
   document.getElementById("ttModeSync").addEventListener("click", () => { stopAllPlayers(); ttMode = "sync"; renderTT(); });
@@ -3865,7 +4887,7 @@ for c ← 0 to 9 do
 
     svg += `<rect x="26" y="310" width="988" height="36" rx="8" fill="var(--surface)" stroke="${ctMode === "stable" ? "var(--primary-bd)" : "var(--rose)"}"/>
       <text x="520" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="${ctMode === "stable" ? "var(--text)" : "var(--rose)"}">${st.note}</text></svg>`;
-    document.getElementById("ctSvgWrap").innerHTML = svg;
+    window.__mountSvgMotion("ctSvgWrap", svg, {flip:"none"});
   }
 
   document.getElementById("ctModeStable").addEventListener("click", () => { stopAllPlayers(); ctMode = "stable"; renderCT(); });
@@ -3949,7 +4971,7 @@ for c ← 0 to 9 do
 
       svg += `<rect x="26" y="334" width="988" height="30" rx="8" fill="var(--surface)" stroke="var(--primary-bd)"/>
         <text x="520" y="354" text-anchor="middle" font-size="12.6" font-weight="700" fill="var(--text)">${st.note}</text></svg>`;
-      document.getElementById("rxSvgWrap").innerHTML = svg;
+      window.__mountSvgMotion("rxSvgWrap", svg, {flip:"none"});
       return;
     }
 
@@ -4033,7 +5055,7 @@ for c ← 0 to 9 do
 
     svg += `<rect x="22" y="346" width="996" height="30" rx="8" fill="var(--surface)" stroke="var(--primary-bd)"/>
       <text x="520" y="366" text-anchor="middle" font-size="12.6" font-weight="700" fill="var(--text)">${st.note}</text></svg>`;
-    document.getElementById("rxSvgWrap").innerHTML = svg;
+    window.__mountSvgMotion("rxSvgWrap", svg, {flip:"none"});
   }
 
   document.getElementById("rxModeLSD").addEventListener("click", () => { stopAllPlayers(); rxMode = "lsd"; renderRX(); });
