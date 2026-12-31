@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://junan-junan.github.io/MergeWild/">
+  <title>MergeWild has moved</title>
+  <script>
+    // Keep existing habitat links working without forwarding unrelated parameters.
+    const target = new URL('https://junan-junan.github.io/MergeWild/');
+    const keys = new Set(['repo','view','home','mode','theme','pool','seed','pages','bots','pin','author','archive','demo']);
+    for (let [key,value] of new URLSearchParams(location.search)) {
+      if (!keys.has(key)) continue;
+      if (key==='repo' && /^(?:https?:\/\/(?:www\.)?github\.com\/)?JunAn-JuNan\/MergeReef(?:\.git)?\/?$/i.test(value)) {
+        value='JunAn-JuNan/MergeWild';
+      }
+      target.searchParams.append(key,value);
+    }
+    if (/^#[a-z0-9_-]+$/i.test(location.hash)) target.hash=location.hash;
+    location.replace(target.href);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=https://junan-junan.github.io/MergeWild/"></noscript>
+</head>
+<body><p><a href="https://junan-junan.github.io/MergeWild/">Open MergeWild · 前往新主页</a></p></body>
+</html>
